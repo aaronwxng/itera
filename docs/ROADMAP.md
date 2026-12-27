@@ -1,0 +1,45 @@
+# Itera roadmap
+
+Can automated search improve an agent's ability to solve unseen coding problems and use computation efficiently while its model weights stay fixed?
+
+**Current milestone — 0, project initialization.** Tasks 0.1 and 0.2 are complete. Next, compare package layouts in task 0.3. Repeat the clean environment check with real dependencies in task 0.4.
+
+The planning horizon is three to four months alongside a full-time internship. Aim for an end-to-end experiment by roughly week 10. Protect time for final evaluation by deferring advanced work if needed.
+
+See the [collaboration guidelines](../AGENTS.md) and [architecture proposal](ARCHITECTURE.md).
+
+## 0 — Project initialization
+
+- [x] **0.1** Document collaboration rules, milestones and proposed architecture.
+- [x] **0.2** Check Python compatibility with the intended inference stack. Compare standard venv and pip with uv, agree on a version and locking workflow, then verify a reproducible install.
+- [ ] **0.3** Compare flat and src package layouts. Add the smallest installable Python package and verify an import outside the repository.
+- [ ] **0.4** Agree on testing and style conventions. Add a package smoke test and configure Pytest and Ruff. Run tests, lint and formatting checks.
+- [ ] **0.5** Configure and verify GitHub Actions for checks that require neither a model download nor Apple hardware.
+- [ ] **0.6** Document prerequisites, setup, checks and current status in the README. Repeat the instructions in a clean environment.
+
+**Done when** a fresh checkout passes documented checks locally and in CI, and the developer can explain every added file and dependency.
+
+## Core experiment
+
+| Milestone | Work | Evidence of completion |
+| --- | --- | --- |
+| 1 — Local inference | Compare small quantized coding models, select one and wrap local generation. Learn tokenization, context limits and quantization. | Repeat a fixed prompt and record model revision, settings, token counts, latency, throughput and memory where measurable. |
+| 2 — Baseline evaluation | Investigate HumanEval+ and MBPP+, define splits and scoring, and verify sandbox controls before running generated code. Learn when pass@k is meaningful. | Reproduce a direct-generation baseline on development tasks from saved settings and inspect task outcomes, including failures. |
+| 3 — Agent runtime | Implement configurable prompts, tools, context handling, bounded retries and verification. | Trace a manual harness on the same development tasks and test termination on success, failure and budget exhaustion. |
+| 4 — Automated optimization | Define valid mutations and an acceptance rule. Implement hillclimbing and compare it with exhaustive search on a tiny space. | Replay a search from recorded inputs and explain each acceptance or rejection without consulting held-out tasks. |
+
+## Advanced work, subject to evidence and time
+
+- [ ] **5 — Architecture search.** If fixed configurations limit useful experiments, explore bounded execution graphs, evolutionary search or multiple objectives. Compare each addition with the simpler search under equal search budgets.
+- [ ] **6 — Infrastructure and scaling.** Profile the workload. Address measured bottlenecks with concurrency, resource-aware scheduling or caching. Test checkpoint recovery and verify that resumed runs preserve task outcomes and accounting.
+
+Distributed execution, fine-tuning and advanced inference optimization are stretch goals. Fine-tuning would require a separate experiment from the fixed-weight comparison.
+
+## 7 — Final experiments and report
+
+- [ ] Freeze candidate selection, comparison budgets, metrics and evaluation procedure before using held-out tasks.
+- [ ] Compare direct generation, a manual harness and the selected optimized harness. Include a compute-matched baseline and report search cost separately.
+- [ ] Remove individual components to measure their contributions. Compare search algorithms if implemented.
+- [ ] Publish reproducible instructions, results, variability, limitations and unsuccessful experiments in a technical report.
+
+**Minimum success** requires milestones 0–4 and a reproducible final comparison in milestone 7. A measured result showing no improvement is valid.
