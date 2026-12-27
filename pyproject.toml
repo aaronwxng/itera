@@ -1,0 +1,6 @@
+[project]
+name = "itera"
+version = "0.1.0"
+description = "Exploring automated agent architecture optimization through iterative search and empirical evaluation."
+requires-python = ">=3.14,<3.15"
+dependencies = []
