@@ -1,8 +1,12 @@
 # Itera
 
-**Can a coding agent solve more problems with the same model and the same token budget?**
+**Better agents. Same model. Fixed budget.**
 
-Itera is an experiment in automatically finding better ways to spend a coding agent’s limited tokens. Local inference runs on Apple silicon. The evaluator, agent runtime and search algorithm are planned.
+Can automated search help a small language model solve more coding problems by changing how it spends a fixed token budget?
+
+Itera explores **test-time compute**, the computation a model uses while solving a problem. The planned experiment will compare strategies for dividing that budget among planning, writing code and revising solutions based on test results.
+
+Local inference runs on Apple silicon. The evaluator, agent runtime and search algorithm are planned.
 
 ## The problem
 
@@ -48,7 +52,7 @@ The evaluator will return development scores to the optimizer. Private grading d
 
 We’ll keep the model revision and quantization fixed and include a comparison at equal token budgets. Search will use development tasks, with separate validation tasks for choosing among promising strategies. Once the strategies and scoring rules are frozen, we’ll compare them on held-out problems.
 
-We’ll report the fraction of problems solved, input and output tokens, and latency. We’ll account for the cost of searching for a strategy separately from the cost of running it.
+Equal token budgets can still lead to different runtimes, especially when a strategy runs tests. We’ll report the fraction of problems solved, input and output tokens, and latency. We’ll account for the cost of searching for a strategy separately from the cost of running it.
 
 ## Results so far
 
@@ -136,9 +140,13 @@ docs/         Experiment plan, design decisions and measurements
 - [Architecture notes](docs/ARCHITECTURE.md) explain the design choices, trade-offs and open questions.
 - [Inference walkthrough](docs/INFERENCE.md) covers model selection, measurement methods and reproduction steps.
 
+## Related research
+
+- Snell et al. (2024), [Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters](https://arxiv.org/abs/2408.03314), study how to allocate computation at inference time. Itera asks how to make that choice for a small coding model under a fixed token budget.
+- Chen et al. (2023), [Teaching Large Language Models to Self-Debug](https://arxiv.org/abs/2304.05128), explore how models can debug their own code. For Itera, that raises a question. When is debugging worth more than a fresh attempt?
+
 ## Acknowledgments
 
-- Yoonho Lee and colleagues for [Meta-Harness](https://yoonholee.com/meta-harness/), research on automating the design of model harnesses.
 - The Qwen team for [Qwen2.5-Coder](https://github.com/QwenLM/Qwen2.5-Coder) and the MLX community for the [4-bit model conversion](https://huggingface.co/mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit).
 - The teams behind [MLX](https://github.com/ml-explore/mlx) and [MLX-LM](https://github.com/ml-explore/mlx-lm) for the local inference tools.
 
