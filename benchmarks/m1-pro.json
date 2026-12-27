@@ -1,0 +1,79 @@
+{
+  "model": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+  "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+  "context_limit": 32768,
+  "prompt": "Write only a Python function is_palindrome(s: str) -> bool that checks whether s equals its reverse. No explanation.",
+  "max_tokens": 96,
+  "decoding": "greedy",
+  "python": "3.14.2",
+  "macos": "26.6.2",
+  "chip": "Apple M1 Pro",
+  "memory_bytes": 17179869184,
+  "versions": {
+    "mlx": "0.33.0",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.27.1",
+    "tokenizers": "0.23.3"
+  },
+  "load_s": 2.3169331250246614,
+  "first": {
+    "text": "```python\ndef is_palindrome(s: str) -> bool:\n    return s == s[::-1]\n```",
+    "prompt_tokens": 44,
+    "output_tokens": 24,
+    "finish_reason": "stop",
+    "latency_s": 0.5448607499711215,
+    "peak_memory_gb": 1.052863936,
+    "tokens_per_second": 44.047951703755565
+  },
+  "warm": [
+    {
+      "text": "```python\ndef is_palindrome(s: str) -> bool:\n    return s == s[::-1]\n```",
+      "prompt_tokens": 44,
+      "output_tokens": 24,
+      "finish_reason": "stop",
+      "latency_s": 0.2572972499765456,
+      "peak_memory_gb": 1.011838336,
+      "tokens_per_second": 93.27732807944028
+    },
+    {
+      "text": "```python\ndef is_palindrome(s: str) -> bool:\n    return s == s[::-1]\n```",
+      "prompt_tokens": 44,
+      "output_tokens": 24,
+      "finish_reason": "stop",
+      "latency_s": 0.26147304219193757,
+      "peak_memory_gb": 0.983575904,
+      "tokens_per_second": 91.78766498759173
+    },
+    {
+      "text": "```python\ndef is_palindrome(s: str) -> bool:\n    return s == s[::-1]\n```",
+      "prompt_tokens": 44,
+      "output_tokens": 24,
+      "finish_reason": "stop",
+      "latency_s": 0.25889362511225045,
+      "peak_memory_gb": 0.996273512,
+      "tokens_per_second": 92.7021667281075
+    },
+    {
+      "text": "```python\ndef is_palindrome(s: str) -> bool:\n    return s == s[::-1]\n```",
+      "prompt_tokens": 44,
+      "output_tokens": 24,
+      "finish_reason": "stop",
+      "latency_s": 0.25710479193367064,
+      "peak_memory_gb": 1.002843512,
+      "tokens_per_second": 93.34715163998833
+    },
+    {
+      "text": "```python\ndef is_palindrome(s: str) -> bool:\n    return s == s[::-1]\n```",
+      "prompt_tokens": 44,
+      "output_tokens": 24,
+      "finish_reason": "stop",
+      "latency_s": 0.2548378750216216,
+      "peak_memory_gb": 1.036594606,
+      "tokens_per_second": 94.17752364307594
+    }
+  ],
+  "warm_medians": {
+    "latency_s": 0.2572972499765456,
+    "tokens_per_second": 93.27732807944028
+  }
+}
