@@ -8,7 +8,9 @@ The planned experiment compares direct generation, a manually designed harness a
 
 ## Current status
 
-The Python package, import smoke test and [continuous integration workflow](.github/workflows/ci.yml) are in place. Local inference, agent execution, evaluation and search are planned. There are no benchmark results yet.
+Itera runs a pinned, 4-bit Qwen2.5-Coder 1.5B model locally on Apple silicon. On one M1 Pro, the median of five warm requests was **257 ms for 24 output tokens**. This measures inference speed on a single prompt. Correctness evaluation, agent execution and automated search are future milestones.
+
+[Inference walkthrough](docs/INFERENCE.md) · [Raw measurements](benchmarks/m1-pro.json) · [CI workflow](.github/workflows/ci.yml)
 
 See the [roadmap](docs/ROADMAP.md) for milestones and the [architecture notes](docs/ARCHITECTURE.md) for design decisions and open questions.
 
@@ -45,6 +47,16 @@ uv run --locked ruff format --check .
 Pytest runs the [package smoke test](tests/test_package.py). Ruff checks for common coding mistakes and reports formatting differences. To apply formatting locally, run `uv run --locked ruff format .` and review the diff.
 
 GitHub Actions runs these checks on Ubuntu for pushes to `main` and pull requests.
+
+## Local generation on Apple silicon
+
+After setup, run the fixed-prompt benchmark from the repository root. The first run installs optional dependencies and downloads roughly 870 MB of model files from Hugging Face. Later runs can reuse the cache.
+
+```bash
+uv run --locked --extra mlx python benchmarks/inference.py
+```
+
+The script prints JSON, including generated text. Treat the text as untrusted. The script never executes it. For default tests, omit the extra. To keep MLX installed while running tests, use `uv run --locked --extra mlx pytest`.
 
 ## License
 

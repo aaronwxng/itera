@@ -1,6 +1,6 @@
 # Itera architecture
 
-**Status — proposal.** The Python environment and package are configured. No runtime, inference backend, evaluator or optimizer has been implemented. Runtime technology choices remain open. See the [roadmap](ROADMAP.md) for sequencing and [AGENTS.md](../AGENTS.md) for collaboration rules.
+**Status.** Local inference is implemented. The agent runtime, evaluator and optimizer remain proposals. See the [roadmap](ROADMAP.md) for sequencing and [AGENTS.md](../AGENTS.md) for collaboration rules.
 
 ## Experimental boundary
 
@@ -75,9 +75,13 @@ Pytest discovers tests under `tests/`. Its importlib mode avoids adding test dir
 
 Run `uv run --locked pytest`, `uv run --locked ruff check .` and `uv run --locked ruff format --check .` before committing. All three passed in a fresh environment on the development Mac. A separate runtime check confirmed that Itera imports after `uv sync --locked --no-dev` removes both tools.
 
+## Local inference — implemented
+
+The [inference module](../src/itera/inference.py) exposes a structural Python protocol. A caller needs only a compatible `generate` method. MLX imports and weight loading happen when constructing the adapter, so Linux tests can supply stand-ins. Reuse one instance sequentially because resetting MLX peak memory affects the entire process. See the [model choice, measurements and limitations](INFERENCE.md).
+
 ## Open decisions
 
-1. Which model and benchmark provide useful variation within the machine's memory and time limits?
+1. Does the selected model provide useful variation on a candidate benchmark within the machine's memory and time limits?
 2. Which sandbox controls and grading protocol can we verify locally?
 3. Which metric, budget and acceptance rule will guide selection when scores are noisy?
 

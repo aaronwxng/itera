@@ -2,7 +2,7 @@
 
 Can automated search improve an agent's ability to solve unseen coding problems and use computation efficiently while its model weights stay fixed?
 
-**Milestone 0 engineering tasks complete.** Milestone 1 awaits approval. The first decision will be which small coding model to evaluate on the M1 Pro.
+**Milestones 0 and 1 complete.** [Local inference measurements](INFERENCE.md) cover a fixed prompt on the M1 Pro. Milestone 2 awaits approval. Start by selecting a benchmark and defining the grading and isolation boundaries before executing any generated programs.
 
 The planning horizon is three to four months alongside a full-time internship. Aim for an end-to-end experiment by roughly week 10. Protect time for final evaluation by deferring advanced work if needed.
 
