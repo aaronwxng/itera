@@ -2,7 +2,7 @@
 
 Can automated search improve an agent's ability to solve unseen coding problems and use computation efficiently while its model weights stay fixed?
 
-**Current milestone — 0, project initialization.** Tasks 0.1–0.4 are complete. Next, run the local checks in GitHub Actions in task 0.5.
+**Current milestone — 0, project initialization.** Tasks 0.1–0.4 are complete. Task 0.5 is in progress. Verify the CI workflow on GitHub after its first push.
 
 The planning horizon is three to four months alongside a full-time internship. Aim for an end-to-end experiment by roughly week 10. Protect time for final evaluation by deferring advanced work if needed.
 
