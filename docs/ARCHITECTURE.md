@@ -86,3 +86,23 @@ The [inference module](../src/itera/inference.py) exposes a structural Python pr
 3. Which metric, budget and acceptance rule will guide selection when scores are noisy?
 
 As choices are approved, record the date, decision, rationale, alternatives, consequences and verification status here.
+
+## Baseline benchmark — approved and loader verified
+
+Use the full [HumanEval+ v0.1.10 archive](https://github.com/evalplus/humanevalplus_release/releases/tag/v0.1.10). Function signatures and docstrings simplify the first prompt format. MBPP+ provides more tasks but requires additional input conversions. With only 164 tasks, small score differences on any subset will be hard to interpret.
+
+The trusted loader verifies the compressed bytes against the SHA-256 recorded from the release, then retains only task IDs and verbatim prompts. The archive contains private answers and inputs. Keep it outside candidate workspaces. Field selection alone provides no process isolation.
+
+To repeat the loader check after project setup, run from the repository root. This reads data without executing benchmark code.
+
+```bash
+archive_dir=$(mktemp -d)
+curl -fL https://github.com/evalplus/humanevalplus_release/releases/download/v0.1.10/HumanEvalPlus.jsonl.gz -o "$archive_dir/tasks.gz"
+uv run --locked python -c 'from pathlib import Path; import sys; from itera.humaneval import load_tasks; tasks = load_tasks(Path(sys.argv[1])); assert len(tasks) == len({t.task_id for t in tasks}) == 164' "$archive_dir/tasks.gz"
+```
+
+## Baseline protocol — approved, grading pending
+
+- Sort IDs by the SHA-256 digest of the UTF-8 string `itera-v1/` followed by the task ID. Save the first 100 IDs for development, the next 32 for validation and the last 32 for the final comparison. The pipeline check uses only the first 10 development IDs. Keep check results separate from the full 100-task run. The [saved split](../benchmarks/humaneval-v1.json) contains IDs only. Hash ordering avoids dependence on archive order but does not balance difficulty.
+- For direct generation, request one complete Python solution per task with a 512-output-token cap. The [baseline implementation](../src/itera/baseline.py) prepends a fixed instruction to the verbatim task prompt. Use the pinned MLX adapter with greedy decoding. Count all chat-template input tokens separately from generated tokens. Submit raw output unchanged, including on cutoff. This avoids heuristic repairs but Markdown wrappers can cause failures.
+- Score one attempt per task. Require all base and additional tests to pass. Count invalid answers, exceptions and timeouts as failures. Record infrastructure failures separately and withhold aggregate results until they are resolved. Report counts, fraction solved, tokens and latency. No private feedback goes back to the model.

@@ -2,7 +2,7 @@
 
 Can automated search improve an agent's ability to solve unseen coding problems and use computation efficiently while its model weights stay fixed?
 
-**Milestones 0 and 1 complete.** [Local inference measurements](INFERENCE.md) cover a fixed prompt on the M1 Pro. Milestone 2 awaits approval. Start by selecting a benchmark and defining the grading and isolation boundaries before executing any generated programs.
+**Milestone 2 is underway.** Milestones 0 and 1 established the project and [local inference measurements](INFERENCE.md) on the M1 Pro. HumanEval+ v0.1.10 is selected. The baseline protocol is approved. Sandbox design is next. Verify grading and isolation controls before executing any generated programs.
 
 The planning horizon is three to four months alongside a full-time internship. Aim for an end-to-end experiment by roughly week 10. Protect time for final evaluation by deferring advanced work if needed.
 
@@ -29,6 +29,15 @@ See the [collaboration guidelines](../AGENTS.md) and [architecture proposal](ARC
 | 2 — Baseline evaluation | Investigate HumanEval+ and MBPP+, define splits and scoring, and verify sandbox controls before running generated code. Learn when pass@k is meaningful. | Reproduce a direct-generation baseline on development tasks from saved settings and inspect task outcomes, including failures. |
 | 3 — Agent runtime | Implement configurable prompts, tools, context handling, bounded retries and verification. | Trace a manual harness on the same development tasks and test termination on success, failure and budget exhaustion. |
 | 4 — Automated optimization | Define valid mutations and an acceptance rule. Implement hillclimbing and compare it with exhaustive search on a tiny space. | Replay a search from recorded inputs and explain each acceptance or rejection without consulting held-out tasks. |
+
+## 2 — Baseline evaluation
+
+- [x] **2.1** Select a benchmark and pin the dataset release. [HumanEval+](https://github.com/evalplus/evalplus/blob/master/evalplus/data/humaneval.py) v0.1.10 was selected for its function signatures and docstrings. [MBPP+](https://github.com/evalplus/evalplus/blob/master/evalplus/data/mbpp.py) v0.2.0 offers more tasks but needs task-specific input conversions.
+- [x] **2.2** Freeze task splits, generation settings, scoring and failure handling before collecting results.
+- [x] **2.3** [Load](../src/itera/humaneval.py) the pinned dataset and test that model prompts exclude private grading fields.
+- [ ] **2.4** Verify isolation, resource limits and cleanup with controlled fixtures.
+- [ ] **2.5** Test the evaluator against known correct, incorrect and failing submissions.
+- [ ] **2.6** Run and reproduce a direct-generation baseline on development tasks. Report outcomes, token counts and timings.
 
 ## Advanced work, subject to evidence and time
 
