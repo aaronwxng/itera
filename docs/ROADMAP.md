@@ -2,7 +2,7 @@
 
 Can automated search improve an agent's ability to solve unseen coding problems and use computation efficiently while its model weights stay fixed?
 
-**Current milestone — 0, project initialization.** Tasks 0.1–0.4 are complete. Task 0.5 is in progress. Verify the CI workflow on GitHub after its first push.
+**Milestone 0 engineering tasks complete.** Milestone 1 awaits approval. The first decision will be which small coding model to evaluate on the M1 Pro.
 
 The planning horizon is three to four months alongside a full-time internship. Aim for an end-to-end experiment by roughly week 10. Protect time for final evaluation by deferring advanced work if needed.
 
@@ -14,10 +14,12 @@ See the [collaboration guidelines](../AGENTS.md) and [architecture proposal](ARC
 - [x] **0.2** Check Python compatibility with the intended inference stack. Compare standard venv and pip with uv, agree on a version and locking workflow, then verify a reproducible install.
 - [x] **0.3** Compare flat and src package layouts. Add the smallest installable Python package and verify an import outside the repository.
 - [x] **0.4** Agree on testing and style conventions. Add a package smoke test and configure Pytest and Ruff. Run tests, lint and formatting checks.
-- [ ] **0.5** Configure and verify GitHub Actions for checks that require neither a model download nor Apple hardware.
-- [ ] **0.6** Document prerequisites, setup, checks and current status in the README. Repeat the instructions in a clean environment.
+- [x] **0.5** Configure and verify GitHub Actions for checks that require neither a model download nor Apple hardware. [First successful run](https://github.com/aaronwxng/itera/actions/runs/52045076383).
+- [x] **0.6** Document prerequisites, setup, checks and current status in the README. Repeat the instructions in a clean environment.
 
-**Done when** a fresh checkout passes documented checks locally and in CI, and the developer can explain every added file and dependency.
+**Verification.** The [README](../README.md) commands passed on a fresh macOS checkout with a new Python 3.14.2 installation and an empty uv cache. The import, smoke test, lint and formatting checks left the checkout clean. The same test and Ruff commands passed on Ubuntu in CI.
+
+**Learning checkpoint.** Explain how the version pin, project metadata, lockfile and local environment work together, why the package lives under `src/`, and what each CI check catches.
 
 ## Core experiment
 
