@@ -2,7 +2,7 @@
 
 Can automated search improve an agent's ability to solve unseen coding problems and use computation efficiently while its model weights stay fixed?
 
-**Current milestone — 0, project initialization.** Tasks 0.1 and 0.2 are complete. Next, compare package layouts in task 0.3. Repeat the clean environment check with real dependencies in task 0.4.
+**Current milestone — 0, project initialization.** Tasks 0.1–0.3 are complete. Next, agree on testing and style conventions in task 0.4 and repeat the clean environment check with development dependencies.
 
 The planning horizon is three to four months alongside a full-time internship. Aim for an end-to-end experiment by roughly week 10. Protect time for final evaluation by deferring advanced work if needed.
 
@@ -12,7 +12,7 @@ See the [collaboration guidelines](../AGENTS.md) and [architecture proposal](ARC
 
 - [x] **0.1** Document collaboration rules, milestones and proposed architecture.
 - [x] **0.2** Check Python compatibility with the intended inference stack. Compare standard venv and pip with uv, agree on a version and locking workflow, then verify a reproducible install.
-- [ ] **0.3** Compare flat and src package layouts. Add the smallest installable Python package and verify an import outside the repository.
+- [x] **0.3** Compare flat and src package layouts. Add the smallest installable Python package and verify an import outside the repository.
 - [ ] **0.4** Agree on testing and style conventions. Add a package smoke test and configure Pytest and Ruff. Run tests, lint and formatting checks.
 - [ ] **0.5** Configure and verify GitHub Actions for checks that require neither a model download nor Apple hardware.
 - [ ] **0.6** Document prerequisites, setup, checks and current status in the README. Repeat the instructions in a clean environment.

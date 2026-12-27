@@ -1,6 +1,6 @@
 # Itera architecture
 
-**Status — proposal.** The Python environment is configured. No runtime, inference backend, evaluator or optimizer has been implemented. Technology choices below remain open. See the [roadmap](ROADMAP.md) for sequencing and [AGENTS.md](../AGENTS.md) for collaboration rules.
+**Status — proposal.** The Python environment and package are configured. No runtime, inference backend, evaluator or optimizer has been implemented. Runtime technology choices remain open. See the [roadmap](ROADMAP.md) for sequencing and [AGENTS.md](../AGENTS.md) for collaboration rules.
 
 ## Experimental boundary
 
@@ -59,7 +59,15 @@ Use Python 3.14 and uv. Both installed Python versions (3.13 and 3.14) resolved 
 
 The local pin in `.python-version` selects 3.14.2. The project accepts 3.14 patch releases. Keep `pyproject.toml` and `uv.lock` under version control and recreate the ignored `.venv` with `uv sync --locked`. Use `uv run --locked python` to run the project interpreter.
 
-Verified offline with uv 0.14.0 in the repository and a fresh temporary directory on the same Mac. The lockfile was unchanged. No third-party dependencies or installable package yet.
+Verified offline with uv 0.14.0 in the repository and a fresh temporary directory on the same Mac. The lockfile was unchanged. This initial check preceded packaging.
+
+## Python packaging — accepted 2026-12-26
+
+Use a regular package under `src/itera`. A flat layout can let imports succeed from the repository root even when installation is broken. The extra directory makes that mistake easier to catch. Keep `__init__.py` lightweight so importing Itera requires no model or hardware setup.
+
+Use `uv_build` for its built-in support for this layout. The build requirement follows uv 0.14's template and adds no runtime dependencies. Revisit the backend if we need custom build steps.
+
+Verified on Python 3.14.2 that the editable installation imports from `src/itera` inside and outside the repository. A wheel installed in a clean environment imported from its own `site-packages` directory.
 
 ## Open decisions
 
