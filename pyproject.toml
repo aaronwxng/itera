@@ -5,6 +5,11 @@ description = "Exploring automated agent architecture optimization through itera
 requires-python = ">=3.14,<3.15"
 dependencies = []
 
+[project.optional-dependencies]
+mlx = [
+    "mlx-lm==0.32.2 ; platform_machine == 'arm64' and sys_platform == 'darwin'",
+]
+
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
