@@ -69,6 +69,12 @@ Use `uv_build` for its built-in support for this layout. The build requirement f
 
 Verified on Python 3.14.2 that the editable installation imports from `src/itera` inside and outside the repository. A wheel installed in a clean environment imported from its own `site-packages` directory.
 
+## Development checks
+
+Pytest discovers tests under `tests/`. Its importlib mode avoids adding test directories to the import path, so the smoke test relies on the installed package. Ruff uses `src/` as the source root and default lint and formatting rules.
+
+Run `uv run --locked pytest`, `uv run --locked ruff check .` and `uv run --locked ruff format --check .` before committing. All three passed in a fresh environment on the development Mac. A separate runtime check confirmed that Itera imports after `uv sync --locked --no-dev` removes both tools.
+
 ## Open decisions
 
 1. Which model and benchmark provide useful variation within the machine's memory and time limits?
