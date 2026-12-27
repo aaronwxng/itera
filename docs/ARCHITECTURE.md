@@ -1,6 +1,6 @@
 # Itera architecture
 
-**Status.** Local inference is implemented. The agent runtime, evaluator and optimizer remain proposals. See the [roadmap](ROADMAP.md) for sequencing and [AGENTS.md](../AGENTS.md) for collaboration rules.
+**Status.** Local inference and the development evaluator are implemented. The agent runtime and optimizer remain proposals. See the [roadmap](ROADMAP.md) for sequencing and [AGENTS.md](../AGENTS.md) for collaboration rules.
 
 ## Experimental boundary
 
@@ -38,7 +38,7 @@ For a palindrome task, direct generation returns the first solution. A verificat
 
 ## Execution and grading boundary
 
-Generated programs are untrusted. Docker is a candidate isolation mechanism. Before running generated code, review the threat model, explain remaining risks and verify controls with controlled fixtures.
+Generated programs are untrusted. The approved Docker boundary uses one disposable container per submission and a separate reference container. Host comparison keeps expected answers private at the cost of container startup and serialization. Running both programs in a single interpreter would expose the reference to the submission. See the [verified controls, residual risks and results](BASELINE.md). Repeat the fixture checks before running generated code.
 
 - Restrict filesystem access, privileges, network access and inherited secrets. Exclude host control sockets and sensitive mounts.
 - Bound CPU, memory, process count, output and elapsed time. Verify termination and cleanup on failure.
@@ -55,7 +55,7 @@ Compare correctness at comparable inference budgets. For example, compare revisi
 
 ## Development environment — accepted 2026-12-26
 
-Use Python 3.14 and uv. Both installed Python versions (3.13 and 3.14) resolved MLX-LM wheels in pip dry runs, so we kept the machine's default minor version. Model execution remains unverified. Compared with venv and pip, uv adds a developer tool but integrates environment creation and dependency locking.
+Use Python 3.14 and uv. Both installed Python versions (3.13 and 3.14) resolved MLX-LM wheels in pip dry runs, so we kept the machine's default minor version. This check preceded model execution. Compared with venv and pip, uv adds a developer tool but integrates environment creation and dependency locking.
 
 The local pin in `.python-version` selects 3.14.2. The project accepts 3.14 patch releases. Keep `pyproject.toml` and `uv.lock` under version control and recreate the ignored `.venv` with `uv sync --locked`. Use `uv run --locked python` to run the project interpreter.
 
@@ -101,7 +101,7 @@ curl -fL https://github.com/evalplus/humanevalplus_release/releases/download/v0.
 uv run --locked python -c 'from pathlib import Path; import sys; from itera.humaneval import load_tasks; tasks = load_tasks(Path(sys.argv[1])); assert len(tasks) == len({t.task_id for t in tasks}) == 164' "$archive_dir/tasks.gz"
 ```
 
-## Baseline protocol — approved, grading pending
+## Baseline protocol — approved and implemented
 
 - Sort IDs by the SHA-256 digest of the UTF-8 string `itera-v1/` followed by the task ID. Save the first 100 IDs for development, the next 32 for validation and the last 32 for the final comparison. The pipeline check uses only the first 10 development IDs. Keep check results separate from the full 100-task run. The [saved split](../benchmarks/humaneval-v1.json) contains IDs only. Hash ordering avoids dependence on archive order but does not balance difficulty.
 - For direct generation, request one complete Python solution per task with a 512-output-token cap. The [baseline implementation](../src/itera/baseline.py) prepends a fixed instruction to the verbatim task prompt. Use the pinned MLX adapter with greedy decoding. Count all chat-template input tokens separately from generated tokens. Submit raw output unchanged, including on cutoff. This avoids heuristic repairs but Markdown wrappers can cause failures.

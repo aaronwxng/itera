@@ -2,25 +2,25 @@
 
 **Better agents. Same model. Fixed budget.**
 
-Can automated search help a small language model solve more coding problems by changing how it spends a fixed token budget?
+Itera investigates **automated search for AI agent harnesses**. Can a search algorithm discover a better way to run an agent than a developer designs by hand, given the same model and inference budget?
 
-Itera explores **test-time compute**, the computation a model uses while solving a problem. The planned experiment will compare strategies for dividing that budget among planning, writing code and revising solutions based on test results.
-
-Local inference runs on Apple silicon. The evaluator, agent runtime and search algorithm are planned.
+An **agent harness** is the software that decides when to call a model, which tools to use, what feedback to retain and when to stop. Itera treats those decisions as variables in an experiment. The model weights stay fixed.
 
 ## The problem
 
-Imagine a coding agent has enough tokens left for one more attempt. Should it start over with a fresh solution, or run the first solution against example tests and use the failures to guide a revision?
+A retry can rescue a failed attempt. It can also consume the tokens an agent needs to verify its answer. A longer tool response might expose the exact cause of a failure, but leave less room for a revision. The best choice for one setting depends on the others.
 
-Starting over gives the model a chance to try a different algorithm. Revising can fix a specific bug, but feeding test output back to the model consumes tokens that could have gone toward writing code.
-
-The software that makes these decisions is the **agent harness**. It controls what the model sees, which tools it can use and when it stops.
+This is a problem of **test-time compute**. Given a limited budget for solving a task, where should an agent spend it?
 
 ## The idea
 
-Treat harness design as a search problem. Start with a working strategy, change one decision at a time and measure how many development problems each version solves within budget. A change might reserve tokens for a retry or limit how much test output the model sees.
+Search over entire strategies. The planned optimizer will change one harness decision at a time, run the resulting agent across development tasks and use measured outcomes to decide which changes to keep. The final comparison will test whether those decisions transfer to unseen tasks and how much computation it took to discover them.
 
-The real test is whether the selected strategy still helps on problems the search never saw.
+## First experiment · Python code generation
+
+Suppose a coding agent has enough tokens left for one more attempt. Should it generate a fresh solution or inspect example test failures and revise its first answer?
+
+Coding gives us a way to grade that decision with executable tests. Itera runs a fixed 1.5B model locally on Apple silicon. The [HumanEval+ split](benchmarks/humaneval-v1.json) reserves 100 problems for development, 32 for validation and 32 for the final comparison. Private grading results stay out of the agent’s context.
 
 ## Planned architecture
 
@@ -54,15 +54,28 @@ We’ll keep the model revision and quantization fixed and include a comparison 
 
 Equal token budgets can still lead to different runtimes, especially when a strategy runs tests. We’ll report the fraction of problems solved, input and output tokens, and latency. We’ll account for the cost of searching for a strategy separately from the cost of running it.
 
-## Results so far
+## Development results
 
-On an M1 Pro, the 4-bit Qwen2.5-Coder 1.5B Instruct model took a median of **257 ms to generate 24 output tokens** across five requests after warm-up. All five used the same prompt. Coding accuracy and the effect of harness changes remain unmeasured.
+**The first experiment exposed a formatting failure.** All 100 model responses began with a Markdown code fence despite instructions to return plain Python. The frozen baseline submitted each answer unchanged.
+
+| Treatment of the same 100 responses | Tasks passing all tests |
+| --- | ---: |
+| [Raw source, as specified](benchmarks/development.jsonl) | 0/100 |
+| [Post-hoc diagnostic removing one complete outer fence](benchmarks/fence-diagnostic.jsonl) | 65/100 |
+
+An [independent repeat](benchmarks/development-repeat.jsonl) reproduced every answer and grade. The diagnostic used no additional model calls. It shows why future comparisons need the same extraction rule across strategies. Automated search and held-out evaluation are still ahead.
+
+[Reproduce the experiment and inspect failures](docs/BASELINE.md)
+
+### Local inference
+
+On an M1 Pro, the 4-bit Qwen2.5-Coder 1.5B Instruct model took a median of **257 ms to generate 24 output tokens** across five requests after warm-up. All five used the same prompt.
 
 [Reproduce the benchmark](docs/INFERENCE.md) · [Inspect the raw measurements](benchmarks/m1-pro.json)
 
 ## Quickstart
 
-Install Git and [uv](https://docs.astral.sh/uv/getting-started/installation/). CI uses uv 0.14.0. The current checks require no model, GPU, API key or Docker installation.
+Install Git and [uv](https://docs.astral.sh/uv/getting-started/installation/). CI uses uv 0.14.0. The default checks require no model, GPU, API key or Docker installation.
 
 From a directory where you want to keep the repository, run these commands in a terminal.
 
@@ -110,7 +123,7 @@ The script prints JSON, including generated text. Treat the text as untrusted. T
 | --- | --- |
 | 0 · Project setup and CI | Complete |
 | 1 · Local inference and measurements | Complete |
-| 2 · Benchmark selection, sandboxing and baseline evaluation | Next |
+| 2 · Benchmark selection, sandboxing and baseline evaluation | Complete |
 | 3 · Configurable coding agent | Planned |
 | 4 · Automated harness search | Planned |
 | 5 · Architecture search | Exploratory |
@@ -120,9 +133,9 @@ The script prints JSON, including generated text. Treat the text as untrusted. T
 ## Repository layout
 
 ```text
-src/itera/    Python package and local inference adapter
-benchmarks/   Inference benchmark and recorded M1 Pro results
-tests/        Package and inference tests
+src/itera/    Inference, dataset loading, sandbox and grading
+benchmarks/   Experiment runners and per-task measurements
+tests/        Unit tests and opt-in Docker fixtures
 docs/         Experiment plan, design decisions and measurements
 ```
 
@@ -132,6 +145,7 @@ docs/         Experiment plan, design decisions and measurements
 | --- | --- |
 | Runtime and dependency management | Python 3.14 and uv |
 | Local inference | MLX and MLX-LM on Apple silicon |
+| Isolated evaluation | Docker and Python 3.14 |
 | Testing and code quality | Pytest, Ruff and [GitHub Actions](.github/workflows/ci.yml) |
 
 ## Documentation
@@ -147,6 +161,7 @@ docs/         Experiment plan, design decisions and measurements
 
 ## Acknowledgments
 
+- The [EvalPlus team](https://github.com/evalplus/evalplus) for HumanEval+ and its extended test cases.
 - The Qwen team for [Qwen2.5-Coder](https://github.com/QwenLM/Qwen2.5-Coder) and the MLX community for the [4-bit model conversion](https://huggingface.co/mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit).
 - The teams behind [MLX](https://github.com/ml-explore/mlx) and [MLX-LM](https://github.com/ml-explore/mlx-lm) for the local inference tools.
 

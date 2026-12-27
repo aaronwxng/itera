@@ -2,7 +2,7 @@
 
 Can automated search improve an agent's ability to solve unseen coding problems and use computation efficiently while its model weights stay fixed?
 
-**Milestone 2 is underway.** Milestones 0 and 1 established the project and [local inference measurements](INFERENCE.md) on the M1 Pro. HumanEval+ v0.1.10 is selected. The baseline protocol is approved. Sandbox design is next. Verify grading and isolation controls before executing any generated programs.
+**Milestones 0–2 are complete.** The [development baseline](BASELINE.md) reproduced 0/100 on raw output. Removing complete Markdown fences in a separate diagnostic yielded 65/100 on those same responses. Milestone 3 awaits approval. Agree on a common extraction policy before comparing strategies.
 
 The planning horizon is three to four months alongside a full-time internship. Aim for an end-to-end experiment by roughly week 10. Protect time for final evaluation by deferring advanced work if needed.
 
@@ -35,9 +35,9 @@ See the [collaboration guidelines](../AGENTS.md) and [architecture proposal](ARC
 - [x] **2.1** Select a benchmark and pin the dataset release. [HumanEval+](https://github.com/evalplus/evalplus/blob/master/evalplus/data/humaneval.py) v0.1.10 was selected for its function signatures and docstrings. [MBPP+](https://github.com/evalplus/evalplus/blob/master/evalplus/data/mbpp.py) v0.2.0 offers more tasks but needs task-specific input conversions.
 - [x] **2.2** Freeze task splits, generation settings, scoring and failure handling before collecting results.
 - [x] **2.3** [Load](../src/itera/humaneval.py) the pinned dataset and test that model prompts exclude private grading fields.
-- [ ] **2.4** Verify isolation, resource limits and cleanup with controlled fixtures.
-- [ ] **2.5** Test the evaluator against known correct, incorrect and failing submissions.
-- [ ] **2.6** Run and reproduce a direct-generation baseline on development tasks. Report outcomes, token counts and timings.
+- [x] **2.4** Verify isolation, resource limits and cleanup with controlled fixtures.
+- [x] **2.5** Test the evaluator against known correct, incorrect and failing submissions.
+- [x] **2.6** Run and reproduce a direct-generation baseline on development tasks. Report outcomes, token counts and timings.
 
 ## Advanced work, subject to evidence and time
 
