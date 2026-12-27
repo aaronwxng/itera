@@ -1,158 +1,80 @@
 # Itera
 
-**Better agents. Same model. Fixed budget.**
+**Can automated search design a better AI agent harness under a fixed compute budget?**
 
-Itera investigates **automated search for AI agent harnesses**. Can a search algorithm discover a better way to run an agent than a developer designs by hand, given the same model and inference budget?
+An agent’s *harness* decides when to call the model, what feedback to keep and when to retry. Itera investigates whether a search algorithm can make those decisions more effectively than a hand-written strategy while keeping model weights and token budgets fixed.
 
-An **agent harness** is the software that decides when to call a model, which tools to use, what feedback to retain and when to stop. Itera treats those decisions as variables in an experiment. The model weights stay fixed.
+**Working today** · A Python evaluation pipeline runs local inference on Apple silicon, executes untrusted submissions in disposable Docker containers and records a reproducible result for each task. The first experiment uses Python programming problems because executable tests give each strategy the same scoring rule.
 
-## The problem
+[Results](#first-experiment) · [Architecture](#architecture) · [Quickstart](#quickstart) · [Roadmap](docs/ROADMAP.md)
 
-A retry can rescue a failed attempt. It can also consume the tokens an agent needs to verify its answer. A longer tool response might expose the exact cause of a failure, but leave less room for a revision. The best choice for one setting depends on the others.
+## First experiment
 
-This is a problem of **test-time compute**. Given a limited budget for solving a task, where should an agent spend it?
+**How much can output formatting change a benchmark score?** On 100 HumanEval+ development problems, Qwen2.5-Coder 1.5B Instruct wrapped every response in Markdown despite instructions to return plain Python. The baseline sent the raw text to Python, which rejected all 100 submissions.
 
-## The idea
+| Evaluation | Tasks passing all base and additional tests |
+| --- | ---: |
+| [Raw output, as specified before the run](benchmarks/development.jsonl) | 0/100 |
+| [Independent repeat with fresh generation](benchmarks/development-repeat.jsonl) | 0/100 |
+| [Post-hoc diagnostic on the original responses](benchmarks/fence-diagnostic.jsonl) | 65/100 |
 
-Search over entire strategies. The planned optimizer will change one harness decision at a time, run the resulting agent across development tasks and use measured outcomes to decide which changes to keep. The final comparison will test whether those decisions transfer to unseen tasks and how much computation it took to discover them.
+The diagnostic removed one complete outer code fence from 99 responses. One truncated response stayed unchanged. **The same model answers passed 65 tasks without another inference call.** This finding makes output extraction a control for future experiments. Every strategy needs the same extraction rule before we can attribute a difference in scores to search.
 
-## First experiment · Python code generation
+On an M1 Pro, the first run generated 16,513 tokens with a median request latency of 1.27 seconds. A second run on the same machine reproduced all 100 answers byte for byte. The [report tests](tests/test_reports.py) compare response hashes, token counts and grades.
 
-Suppose a coding agent has enough tokens left for one more attempt. Should it generate a fresh solution or inspect example test failures and revise its first answer?
+[Reproduce the baseline and inspect failures](docs/BASELINE.md) · [Local inference measurements](docs/INFERENCE.md)
 
-Coding gives us a way to grade that decision with executable tests. Itera runs a fixed 1.5B model locally on Apple silicon. The [HumanEval+ split](benchmarks/humaneval-v1.json) reserves 100 problems for development, 32 for validation and 32 for the final comparison. Private grading results stay out of the agent’s context.
+## Architecture
 
-## Planned architecture
-
-The outer loop searches for a strategy across many problems. The inner loop applies one strategy to a single problem.
-
-```text
-  Outer loop
-  Propose a change ──► Evaluate on development tasks ──► Keep or discard
-         ▲                                                      │
-         └──────────────── Repeat within search budget ─────────┘
-
-  Inner loop for each task
-  Read problem ──► Generate code ──► Run public checks ──► Submit answer
-                         ▲                   │                   │
-                         └─ Revise if needed ┘                   ▼
-                            and within budget           Independent grader
-                                                         (private tests)
+```mermaid
+flowchart TD
+    T[Development tasks] --> M[Local model via MLX]
+    M --> S[Saved responses]
+    S --> C[Candidate container]
+    I[Private test inputs] --> C
+    I --> R[Reference container]
+    C --> G[Host grader]
+    R --> G
+    G --> E[Per-task reports]
 ```
 
-The evaluator will return development scores to the optimizer. Private grading data will stay outside the agent’s context. Before running generated programs, we’ll verify isolation, resource limits and cleanup with controlled examples.
+Saving responses before grading lets us replay a run under a different evaluation rule without changing the model output. The host compares results from separate containers. A submission can see its test arguments, while reference code and expected answers stay outside its container. For polynomial root finding, the host checks the residual directly.
 
-## The experiment
+### Engineering highlights
 
-| Approach | How it produces an answer |
-| --- | --- |
-| Direct generation | Ask the model for a solution in one call. |
-| Handwritten harness | Follow a fixed workflow designed by the developer. |
-| Optimized harness | Follow the workflow selected by automated search. |
+- **[Inference](src/itera/inference.py)** · The adapter reuses a pinned 4-bit model, checks context limits and records prompt tokens, output tokens, latency and peak MLX memory. The [baseline](src/itera/baseline.py) allows one greedy request and up to 512 generated tokens per task.
+- **[Execution isolation](src/itera/sandbox.py)** · Each container runs as a non-root user with a read-only root filesystem, no external network, no host mounts and all Linux capabilities dropped. Limits include one CPU, 256 MiB of memory, 16 processes, 12 seconds of wall time and 4 MiB of combined output. [Docker fixtures](tests/test_sandbox.py) exercise these controls and cleanup. See [residual risks](docs/BASELINE.md#execution-boundary).
+- **[Evaluation](src/itera/grading.py)** · The [loader](src/itera/humaneval.py) verifies the archive checksum and exposes only task IDs and prompts. The [grader](benchmarks/grade.py) records candidate failures separately from infrastructure errors. The [frozen split](benchmarks/humaneval-v1.json) reserves 100 tasks for development, 32 for validation and 32 for final evaluation.
 
-We’ll keep the model revision and quantization fixed and include a comparison at equal token budgets. Search will use development tasks, with separate validation tasks for choosing among promising strategies. Once the strategies and scoring rules are frozen, we’ll compare them on held-out problems.
+## What comes next
 
-Equal token budgets can still lead to different runtimes, especially when a strategy runs tests. We’ll report the fraction of problems solved, input and output tokens, and latency. We’ll account for the cost of searching for a strategy separately from the cost of running it.
+The configurable agent runtime and automated search are planned. The first design question is whether to spend remaining tokens on a fresh solution or revise an earlier one using feedback from public examples.
 
-## Development results
-
-**The first experiment exposed a formatting failure.** All 100 model responses began with a Markdown code fence despite instructions to return plain Python. The frozen baseline submitted each answer unchanged.
-
-| Treatment of the same 100 responses | Tasks passing all tests |
-| --- | ---: |
-| [Raw source, as specified](benchmarks/development.jsonl) | 0/100 |
-| [Post-hoc diagnostic removing one complete outer fence](benchmarks/fence-diagnostic.jsonl) | 65/100 |
-
-An [independent repeat](benchmarks/development-repeat.jsonl) reproduced every answer and grade. The diagnostic used no additional model calls. It shows why future comparisons need the same extraction rule across strategies. Automated search and held-out evaluation are still ahead.
-
-[Reproduce the experiment and inspect failures](docs/BASELINE.md)
-
-### Local inference
-
-On an M1 Pro, the 4-bit Qwen2.5-Coder 1.5B Instruct model took a median of **257 ms to generate 24 output tokens** across five requests after warm-up. All five used the same prompt.
-
-[Reproduce the benchmark](docs/INFERENCE.md) · [Inspect the raw measurements](benchmarks/m1-pro.json)
+The planned optimizer will change one harness setting at a time and evaluate it on development tasks. After validation, the final experiment will compare direct generation, a hand-written harness and the selected strategy on held-out tasks. Search costs will be reported separately from the cost of running each strategy.
 
 ## Quickstart
 
-Install Git and [uv](https://docs.astral.sh/uv/getting-started/installation/). CI uses uv 0.14.0. The default checks require no model, GPU, API key or Docker installation.
-
-From a directory where you want to keep the repository, run these commands in a terminal.
+Run the default tests with Git and [uv](https://docs.astral.sh/uv/getting-started/installation/). They include checks against the published results and require no model download, GPU, Docker or API key.
 
 ```bash
 git clone https://github.com/aaronwxng/itera.git
 cd itera
 uv python install
 uv sync --locked
-uv run --locked python -c "import itera; print(itera.__file__)"
-```
-
-The final command should print a path ending in `src/itera/__init__.py`. This is an editable installation, so the next Python process sees your source changes without a reinstall.
-
-- [`.python-version`](.python-version) selects Python 3.14.2 for development.
-- [`pyproject.toml`](pyproject.toml) declares Python compatibility, the build backend and the Pytest and Ruff development dependencies.
-- [`uv.lock`](uv.lock) records resolved versions. `uv sync --locked` creates or updates the local `.venv` and fails if the lockfile needs to change. Commit the lockfile and keep `.venv` local.
-
-### Run checks
-
-From the repository root, run the same checks as GitHub Actions. The `uv run` commands use the project environment without manual activation.
-
-```bash
 uv run --locked pytest
-uv run --locked ruff check .
-uv run --locked ruff format --check .
 ```
 
-Pytest runs the [package smoke test](tests/test_package.py) and [inference tests](tests/test_inference.py). Ruff checks for common coding mistakes and reports formatting differences. To apply formatting locally, run `uv run --locked ruff format .` and review the diff.
-
-GitHub Actions runs these checks on Ubuntu for pushes to `main` and pull requests.
-
-### Local generation on Apple silicon
-
-After setup, run the fixed-prompt benchmark from the repository root. The first run installs optional dependencies and downloads roughly 870 MB of model files from Hugging Face. Later runs can reuse the cache.
+On Apple silicon, try one local inference benchmark. The first run downloads roughly 870 MB of model files. The script prints the generated text without executing it.
 
 ```bash
 uv run --locked --extra mlx python benchmarks/inference.py
 ```
 
-The script prints JSON, including generated text. Treat the text as untrusted. The script never executes it. For default tests, omit the extra. To keep MLX installed while running tests, use `uv run --locked --extra mlx pytest`.
-
-## Build status
-
-| Milestone | Status |
-| --- | --- |
-| 0 · Project setup and CI | Complete |
-| 1 · Local inference and measurements | Complete |
-| 2 · Benchmark selection, sandboxing and baseline evaluation | Complete |
-| 3 · Configurable coding agent | Planned |
-| 4 · Automated harness search | Planned |
-| 5 · Architecture search | Exploratory |
-| 6 · Infrastructure and scaling | Exploratory |
-| 7 · Held-out evaluation and report | Planned |
-
-## Repository layout
-
-```text
-src/itera/    Inference, dataset loading, sandbox and grading
-benchmarks/   Experiment runners and per-task measurements
-tests/        Unit tests and opt-in Docker fixtures
-docs/         Experiment plan, design decisions and measurements
-```
-
-## Tech stack
-
-| Component | Tools |
-| --- | --- |
-| Runtime and dependency management | Python 3.14 and uv |
-| Local inference | MLX and MLX-LM on Apple silicon |
-| Isolated evaluation | Docker and Python 3.14 |
-| Testing and code quality | Pytest, Ruff and [GitHub Actions](.github/workflows/ci.yml) |
+For full evaluation, follow the [Docker verification and reproduction steps](docs/BASELINE.md#reproduction) before running generated programs.
 
 ## Documentation
 
-- [Roadmap](docs/ROADMAP.md) outlines the milestones and what counts as evidence of completion.
-- [Architecture notes](docs/ARCHITECTURE.md) explain the design choices, trade-offs and open questions.
-- [Inference walkthrough](docs/INFERENCE.md) covers model selection, measurement methods and reproduction steps.
+[Development setup](docs/DEVELOPMENT.md) · [CI workflow](.github/workflows/ci.yml) · [Architecture decisions](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md)
 
 ## Related research
 
