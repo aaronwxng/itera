@@ -1,6 +1,6 @@
 # Itera architecture
 
-**Status.** Local inference, the evaluator and the manual agent runtime are implemented. The candidate space is implemented. The scoring rule is implemented. Hillclimbing is next. See the [roadmap](ROADMAP.md) for sequencing and [AGENTS.md](../AGENTS.md) for collaboration rules.
+**Status.** Local inference, the evaluator and the manual agent runtime are implemented. The candidate space is implemented. The development scorer and replayable first-improvement search are implemented. See the [roadmap](ROADMAP.md) for sequencing and [AGENTS.md](../AGENTS.md) for collaboration rules.
 
 ## Experimental boundary
 
@@ -131,4 +131,4 @@ A mutation changes exactly one setting. Inactive revision settings retain their 
 
 ## Development objective and hillclimbing — 2026-12-28
 
-[Search v1](SEARCH.md) orders candidates by solves, then total tokens, then public checks. A weighted sum would require choosing how many tokens a solve is worth. A strict priority order avoids that conversion but can favor a costly single-task gain.
+[Search v1](SEARCH.md) orders candidates by solves, then total tokens, then public checks. A weighted sum would require choosing how many tokens a solve is worth. A strict priority order avoids that conversion but can favor a costly single-task gain. First improvement under four distinct evaluations avoids scoring every neighbor up front. A callback supplies scores, so the same loop can replay reports offline. The verified run used cached and newly measured development data. Exhaustive comparison remains pending.

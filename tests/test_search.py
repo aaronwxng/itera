@@ -7,7 +7,7 @@ import pytest
 from itera.agent import Check, Config, solve
 from itera.humaneval import Task
 from itera.inference import Generation
-from itera.search import CANDIDATES, MANUAL, REVISION, Score, mutations
+from itera.search import CANDIDATES, MANUAL, REVISION, Score, hillclimb, mutations
 
 
 def test_exact_space_and_inactive_settings():
@@ -92,3 +92,41 @@ def test_objective_prioritizes_solves_then_total_tokens_then_checks():
         assert better.compare(current) == (True, reason)
         assert current.compare(better) == (False, reason)
     assert Score(65, 60, 40, 2).compare(current) == (False, "tie")
+
+
+def test_first_improvement_and_budget():
+    evaluate = Mock(side_effect=[Score(20, 1, 2, 0), Score(21, 1, 2, 0)])
+    result = hillclimb(evaluate, budget=2)
+    assert result.stop == "budget"
+    assert result.winner == mutations(MANUAL)[0]
+    assert evaluate.call_count == 2
+    assert len(result.decisions) == 1 and result.decisions[0].accepted
+
+
+def test_plateau_keeps_manual():
+    result = hillclimb(lambda _: Score(50, 10, 15, 1), budget=len(CANDIDATES))
+    assert result.stop == "local_optimum" and result.winner == MANUAL
+    assert list(result.scores) == [MANUAL, *mutations(MANUAL)]
+    assert all(not d.accepted and d.reason == "tie" for d in result.decisions)
+
+
+def test_cache_prevents_repeat_evaluations():
+    evaluate = Mock(side_effect=lambda c: Score(50, 10, 15, c.attempts + int(c.verify)))
+    result = hillclimb(evaluate, budget=len(CANDIDATES))
+    assert result.winner == replace(MANUAL, attempts=1, verify=False)
+    assert len(result.decisions) + 1 > len(result.scores) == evaluate.call_count
+
+
+@pytest.mark.parametrize("invalid", [0, -1, True, 1.5])
+def test_invalid_budget(invalid):
+    with pytest.raises(ValueError):
+        hillclimb(Mock(), invalid)
+
+
+def test_invalid_scores_and_failed_evaluation():
+    with pytest.raises(ValueError):
+        Score(101, 0, 0, 0)
+    with pytest.raises(ValueError):
+        Score(1, -1, 0, 0)
+    with pytest.raises(RuntimeError, match="offline"):
+        hillclimb(Mock(side_effect=RuntimeError("offline")))

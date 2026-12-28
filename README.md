@@ -61,9 +61,13 @@ Saving responses before grading lets us replay a run under a different evaluatio
 - **[Execution isolation](src/itera/sandbox.py)** · Each container runs as a non-root user with a read-only root filesystem, no external network, no host mounts and all Linux capabilities dropped. Limits include one CPU, 256 MiB of memory, 16 processes, 12 seconds of wall time and 4 MiB of combined output. [Docker fixtures](tests/test_sandbox.py) exercise these controls and cleanup. See [residual risks](docs/BASELINE.md#execution-boundary).
 - **[Evaluation](src/itera/grading.py)** · The [loader](src/itera/humaneval.py) verifies the archive checksum and exposes only task IDs and prompts. The [grader](benchmarks/grade.py) records candidate failures separately from infrastructure errors. The [frozen split](benchmarks/humaneval-v1.json) reserves 100 tasks for development, 32 for validation and 32 for final evaluation.
 
+## Automated search
+
+The [hillclimber](src/itera/search.py) explored four of 12 configurations using recorded development scores. It selected one 512-token attempt without public checks. That strategy matched the manual agent’s 65 solves while using 8,678 fewer tokens. A 256-token cap reduced the score to 55. [Replay the search](docs/SEARCH.md) to inspect the cost accounting and each accepted or rejected change.
+
 ## What comes next
 
-The planned optimizer will change one harness setting at a time and evaluate it on development tasks. After validation, the final experiment will compare direct generation, a hand-written harness and the selected strategy on held-out tasks. Search costs will be reported separately from the cost of running each strategy.
+The next experiment will compare hillclimbing with exhaustive evaluation of all 12 configurations. After validation, the final experiment will compare direct generation, a hand-written harness and the selected strategy on held-out tasks. Search costs will be reported separately from the cost of running each strategy.
 
 ## Quickstart
 

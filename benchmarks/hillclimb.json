@@ -1,0 +1,101 @@
+{
+  "budget": 4,
+  "evaluations": [
+    {
+      "config": {
+        "instruction": "Implement the following Python function. Return only complete Python source including required imports and the function signature. Do not use Markdown or include tests.\n\n",
+        "revision": "Fix the failed check. Return the complete corrected Python source.",
+        "attempts": 2,
+        "output_budget": 512,
+        "per_call": 512,
+        "history_chars": 3000,
+        "verify": true
+      },
+      "score": {
+        "solved": 65,
+        "inputs": 23583,
+        "outputs": 19504,
+        "checks": 115
+      }
+    },
+    {
+      "config": {
+        "instruction": "Implement the following Python function. Return only complete Python source including required imports and the function signature. Do not use Markdown or include tests.\n\n",
+        "revision": "Fix the failed check. Return the complete corrected Python source.",
+        "attempts": 1,
+        "output_budget": 512,
+        "per_call": 512,
+        "history_chars": 3000,
+        "verify": true
+      },
+      "score": {
+        "solved": 65,
+        "inputs": 17896,
+        "outputs": 16513,
+        "checks": 100
+      }
+    },
+    {
+      "config": {
+        "instruction": "Implement the following Python function. Return only complete Python source including required imports and the function signature. Do not use Markdown or include tests.\n\n",
+        "revision": "Fix the failed check. Return the complete corrected Python source.",
+        "attempts": 1,
+        "output_budget": 512,
+        "per_call": 512,
+        "history_chars": 3000,
+        "verify": false
+      },
+      "score": {
+        "solved": 65,
+        "inputs": 17896,
+        "outputs": 16513,
+        "checks": 0
+      }
+    },
+    {
+      "config": {
+        "instruction": "Implement the following Python function. Return only complete Python source including required imports and the function signature. Do not use Markdown or include tests.\n\n",
+        "revision": "Fix the failed check. Return the complete corrected Python source.",
+        "attempts": 1,
+        "output_budget": 512,
+        "per_call": 256,
+        "history_chars": 3000,
+        "verify": false
+      },
+      "score": {
+        "solved": 55,
+        "inputs": 17896,
+        "outputs": 15253,
+        "checks": 0
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "from": 0,
+      "to": 1,
+      "accepted": true,
+      "reason": "tokens"
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "accepted": true,
+      "reason": "checks"
+    },
+    {
+      "from": 2,
+      "to": 1,
+      "accepted": false,
+      "reason": "checks"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "accepted": false,
+      "reason": "solved"
+    }
+  ],
+  "winner": 2,
+  "stop": "local_optimum"
+}

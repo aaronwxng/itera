@@ -1,5 +1,6 @@
 """Deterministic candidates for the first small harness search."""
 
+from collections.abc import Callable
 from dataclasses import dataclass, replace
 from itertools import product
 
@@ -78,3 +79,43 @@ class Score:
         if self.checks != incumbent.checks:
             return self.checks < incumbent.checks, "checks"
         return False, "tie"
+
+
+@dataclass(frozen=True)
+class Decision:
+    incumbent: Config
+    candidate: Config
+    accepted: bool
+    reason: str
+
+
+@dataclass
+class SearchResult:
+    winner: Config
+    scores: dict[Config, Score]
+    decisions: list[Decision]
+    stop: str
+
+
+def hillclimb(
+    evaluate: Callable[[Config], Score], budget: int = SEARCH_BUDGET
+) -> SearchResult:
+    """First improvement in mutation order, charging only unseen configurations."""
+    if type(budget) is not int or budget < 1:
+        raise ValueError("Budget must include at least the starting candidate")
+    current = MANUAL
+    scores = {current: evaluate(current)}
+    decisions = []
+    while True:
+        for candidate in mutations(current):
+            if candidate not in scores:
+                if len(scores) >= budget:
+                    return SearchResult(current, scores, decisions, "budget")
+                scores[candidate] = evaluate(candidate)
+            accepted, reason = scores[candidate].compare(scores[current])
+            decisions.append(Decision(current, candidate, accepted, reason))
+            if accepted:
+                current = candidate
+                break
+        else:
+            return SearchResult(current, scores, decisions, "local_optimum")

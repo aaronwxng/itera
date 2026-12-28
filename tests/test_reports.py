@@ -2,6 +2,9 @@
 
 import json
 from pathlib import Path
+from runpy import run_path
+
+import pytest
 
 from itera.baseline import MAX_OUTPUT_TOKENS, PROMPT
 from itera.humaneval import SHA256
@@ -88,3 +91,31 @@ def test_manual_trace_covers_only_development_and_respects_budget():
             assert row["stop"] == "budget"
         else:
             assert len(turns) == 2 and row["stop"] == "attempt_limit"
+
+
+def test_hillclimb_replays_recorded_decisions():
+    replay = run_path(str(BENCHMARKS / "replay.py"))["replay"]
+    actual = replay()
+    assert actual == json.loads((BENCHMARKS / "hillclimb.json").read_text())
+    assert [e["score"]["solved"] for e in actual["evaluations"]] == [65, 65, 65, 55]
+    assert actual["winner"] == 2
+    assert actual["stop"] == "local_optimum"
+    assert [d["accepted"] for d in actual["decisions"]] == [True, True, False, False]
+
+
+def test_search_rejects_incomplete_or_failed_reports(tmp_path, monkeypatch):
+    module = run_path(str(BENCHMARKS / "replay.py"))
+    read = module["read"]
+    monkeypatch.setitem(read.__globals__, "ROOT", tmp_path)
+    header, row, *_ = (BENCHMARKS / "manual.jsonl").read_text().splitlines()
+    report = tmp_path / "broken.jsonl"
+    report.write_text(header)
+    with pytest.raises(ValueError):
+        read(report.name, ["HumanEval/120"])
+    report.write_text(
+        header
+        + "\n"
+        + json.dumps({**json.loads(row), "status": "infrastructure_error"})
+    )
+    with pytest.raises(ValueError):
+        read(report.name, ["HumanEval/120"])
