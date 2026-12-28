@@ -1,6 +1,6 @@
 # Itera architecture
 
-**Status.** Local inference and the development evaluator are implemented. The agent runtime and optimizer remain proposals. See the [roadmap](ROADMAP.md) for sequencing and [AGENTS.md](../AGENTS.md) for collaboration rules.
+**Status.** Local inference, the evaluator and the manual agent runtime are implemented. Automated optimization remains a proposal. See the [roadmap](ROADMAP.md) for sequencing and [AGENTS.md](../AGENTS.md) for collaboration rules.
 
 ## Experimental boundary
 
@@ -106,3 +106,13 @@ uv run --locked python -c 'from pathlib import Path; import sys; from itera.huma
 - Sort IDs by the SHA-256 digest of the UTF-8 string `itera-v1/` followed by the task ID. Save the first 100 IDs for development, the next 32 for validation and the last 32 for the final comparison. The pipeline check uses only the first 10 development IDs. Keep check results separate from the full 100-task run. The [saved split](../benchmarks/humaneval-v1.json) contains IDs only. Hash ordering avoids dependence on archive order but does not balance difficulty.
 - For direct generation, request one complete Python solution per task with a 512-output-token cap. The [baseline implementation](../src/itera/baseline.py) prepends a fixed instruction to the verbatim task prompt. Use the pinned MLX adapter with greedy decoding. Count all chat-template input tokens separately from generated tokens. Submit raw output unchanged, including on cutoff. This avoids heuristic repairs but Markdown wrappers can cause failures.
 - Score one attempt per task. Require all base and additional tests to pass. Count invalid answers, exceptions and timeouts as failures. Record infrastructure failures separately and withhold aggregate results until they are resolved. Report counts, fraction solved, tokens and latency. No private feedback goes back to the model.
+
+## Manual agent runtime — implemented 2026-12-27
+
+The [agent](../src/itera/agent.py) runs a sequential loop with an injected inference backend and public verification function. A frozen configuration and ordinary Python calls make transitions inspectable without a workflow framework. This limits the initial strategy to linear retries. Branching strategies and automated decisions about tool use remain future options.
+
+For the [manual experiment](AGENT.md), reapply the earlier single-fence diagnostic rule consistently to generation, public checking and grading. Keep the original raw baseline intact. Use the last response on every task. Selecting the best attempt using private tests would give the agent information it could never use in deployment.
+
+The public tool can only use the task prompt and submission. It parses literal examples in the pinned dataset and sends their arguments to the existing Docker runner. Some prompts have no supported examples, so record callable-only checks separately. The agent can retry after a public failure. It never receives private tests or a final score. A separate process grades only completed development traces. This separation relies on trusted orchestration code and on the sandbox for untrusted submissions.
+
+Bound generation by both total output tokens and maximum attempts. The revision prompt contains only the original task, the latest candidate and bounded feedback. This costs fewer input tokens than an accumulating transcript but may discard useful context. Input tokens, output tokens, verifier calls and timings are recorded separately. A shared output cap is insufficient for a compute-matched claim.

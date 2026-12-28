@@ -2,7 +2,7 @@
 
 Can automated search improve an agent's ability to solve unseen coding problems and use computation efficiently while its model weights stay fixed?
 
-**Milestones 0–2 are complete.** The [development baseline](BASELINE.md) reproduced 0/100 on raw output. Removing complete Markdown fences in a separate diagnostic yielded 65/100 on those same responses. Milestone 3 awaits approval. Agree on a common extraction policy before comparing strategies.
+**Milestones 0–3 are complete.** The [manual agent](AGENT.md) and direct generation with identical extraction solved the same 65/100 development tasks. Fifteen revisions added cost without increasing correctness. Milestone 4 awaits approval.
 
 The planning horizon is three to four months alongside a full-time internship. Aim for an end-to-end experiment by roughly week 10. Protect time for final evaluation by deferring advanced work if needed.
 
@@ -38,6 +38,13 @@ See the [collaboration guidelines](../AGENTS.md) and [architecture proposal](ARC
 - [x] **2.4** Verify isolation, resource limits and cleanup with controlled fixtures.
 - [x] **2.5** Test the evaluator against known correct, incorrect and failing submissions.
 - [x] **2.6** Run and reproduce a direct-generation baseline on development tasks. Report outcomes, token counts and timings.
+
+## 3 — Agent runtime
+
+- [x] Use the same complete single-fence extraction rule for direct and manual submissions.
+- [x] Implement configurable instructions, bounded revision context, public verification and shared output limits.
+- [x] Test early success, unsupported examples, tool failures, exhausted attempts and token exhaustion.
+- [x] Trace the full development split and separate model and tool costs from final grading.
 
 ## Advanced work, subject to evidence and time
 

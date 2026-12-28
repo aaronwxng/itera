@@ -4,9 +4,22 @@
 
 An agent’s *harness* decides when to call the model, what feedback to keep and when to retry. Itera investigates whether a search algorithm can make those decisions more effectively than a hand-written strategy while keeping model weights and token budgets fixed.
 
-**Working today** · A Python evaluation pipeline runs local inference on Apple silicon, executes untrusted submissions in disposable Docker containers and records a reproducible result for each task. The first experiment uses Python programming problems because executable tests give each strategy the same scoring rule.
+**Working today** · A configurable Python agent runs locally on Apple silicon, checks generated code in disposable Docker containers and revises failed submissions within a token budget. A separate grader scores the final answer. The first experiment uses Python programming problems because executable tests give each strategy the same scoring rule.
 
-[Results](#first-experiment) · [Architecture](#architecture) · [Quickstart](#quickstart) · [Roadmap](docs/ROADMAP.md)
+[Results](#manual-agent) · [Architecture](#architecture) · [Quickstart](#quickstart) · [Roadmap](docs/ROADMAP.md)
+
+## Manual agent
+
+**Did revising failed answers help?** On 100 HumanEval+ development tasks, the [manual agent](src/itera/agent.py) solved the same 65 problems as direct generation. Both strategies used the same output extraction rule and a 512-token output cap per task.
+
+| Strategy | Solved | Model calls | Input tokens | Output tokens |
+| --- | ---: | ---: | ---: | ---: |
+| [Direct generation](benchmarks/fence-diagnostic.jsonl) | 65/100 | 100 | 17,896 | 16,513 |
+| [Public checks and one optional retry](benchmarks/manual.jsonl) | 65/100 | 115 | 23,583 | 19,504 |
+
+The agent checked examples from the public prompt in Docker. Six of 15 retries repeated the original answer exactly. Five ran out of tokens. This strategy spent more computation without improving correctness on the development set.
+
+[Inspect the traces and reproduce the experiment](docs/AGENT.md)
 
 ## First experiment
 
@@ -29,7 +42,9 @@ On an M1 Pro, the first run generated 16,513 tokens with a median request latenc
 ```mermaid
 flowchart TD
     T[Development tasks] --> M[Local model via MLX]
-    M --> S[Saved responses]
+    M --> V[Public verification in Docker]
+    V -->|Failure with budget remaining| M
+    V -->|Stop| S[Saved final responses]
     S --> C[Candidate container]
     I[Private test inputs] --> C
     I --> R[Reference container]
@@ -47,8 +62,6 @@ Saving responses before grading lets us replay a run under a different evaluatio
 - **[Evaluation](src/itera/grading.py)** · The [loader](src/itera/humaneval.py) verifies the archive checksum and exposes only task IDs and prompts. The [grader](benchmarks/grade.py) records candidate failures separately from infrastructure errors. The [frozen split](benchmarks/humaneval-v1.json) reserves 100 tasks for development, 32 for validation and 32 for final evaluation.
 
 ## What comes next
-
-The configurable agent runtime and automated search are planned. The first design question is whether to spend remaining tokens on a fresh solution or revise an earlier one using feedback from public examples.
 
 The planned optimizer will change one harness setting at a time and evaluate it on development tasks. After validation, the final experiment will compare direct generation, a hand-written harness and the selected strategy on held-out tasks. Search costs will be reported separately from the cost of running each strategy.
 

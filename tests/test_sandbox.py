@@ -86,3 +86,24 @@ def test_grading():
         ("return 'passed'", "wrong_base"),
     ]:
         assert grade(row, "def f(x): " + answer) == status
+
+
+def test_agent_revises_from_public_example():
+    from unittest.mock import Mock
+
+    from itera.agent import solve
+    from itera.humaneval import Task
+    from itera.inference import Generation
+    from itera.public import public_check
+
+    task = Task("fixture", 'def f(n):\n    """f(4) == 5"""')
+    model = Mock()
+    model.generate.side_effect = [
+        Generation("def f(n): return n", 10, 6, "stop", 0.1),
+        Generation("def f(n): return n + 1", 30, 8, "stop", 0.1),
+    ]
+    result = solve(task, model, public_check)
+    assert result.stop == "passed"
+    assert result.turns[0].check.status == "wrong_example"
+    assert "f(4) should return 5." in model.generate.call_args.args[0]
+    assert result.source == "def f(n): return n + 1"

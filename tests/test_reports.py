@@ -51,3 +51,40 @@ def test_independent_run_matches_frozen_baseline():
             "finish_reason",
         ):
             assert a[key] == b[key]
+
+
+def test_manual_trace_covers_only_development_and_respects_budget():
+    from dataclasses import asdict
+
+    from itera.agent import Config
+
+    settings, *records = map(
+        json.loads, (BENCHMARKS / "manual.jsonl").read_text().splitlines()
+    )
+    direct = read_report("fence-diagnostic.jsonl")
+    assert settings["config"] == asdict(Config())
+    assert settings["extraction"] == "single_python_fence"
+    assert settings["dataset"] == SHA256
+    assert settings["revision"] == REVISION
+    for row, baseline in zip(records, direct, strict=True):
+        assert row["task_id"] == baseline["task_id"]
+        assert row["status"] != "infrastructure_error"
+        turns = row["turns"]
+        assert 1 <= len(turns) <= settings["config"]["attempts"]
+        assert turns[0]["generation"]["answer_sha256"] == baseline["answer_sha256"]
+        remaining = MAX_OUTPUT_TOKENS
+        for i, turn in enumerate(turns):
+            assert 0 < turn["limit"] == remaining
+            assert "text" not in turn["generation"]
+            assert "feedback" not in turn["check"]
+            assert 0 <= turn["generation"]["output_tokens"] <= remaining
+            remaining -= turn["generation"]["output_tokens"]
+            if i < len(turns) - 1:
+                assert turn["check"]["status"] not in {"passed", "no_examples"}
+        status = turns[-1]["check"]["status"]
+        if status in {"passed", "no_examples"}:
+            assert row["stop"] == status
+        elif remaining == 0:
+            assert row["stop"] == "budget"
+        else:
+            assert len(turns) == 2 and row["stop"] == "attempt_limit"
