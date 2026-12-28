@@ -1,6 +1,6 @@
 # Itera architecture
 
-**Status.** Local inference, the evaluator and the manual agent runtime are implemented. Automated optimization remains a proposal. See the [roadmap](ROADMAP.md) for sequencing and [AGENTS.md](../AGENTS.md) for collaboration rules.
+**Status.** Local inference, the evaluator and the manual agent runtime are implemented. The candidate space is implemented. Scoring and automated selection remain open. See the [roadmap](ROADMAP.md) for sequencing and [AGENTS.md](../AGENTS.md) for collaboration rules.
 
 ## Experimental boundary
 
@@ -116,3 +116,15 @@ For the [manual experiment](AGENT.md), reapply the earlier single-fence diagnost
 The public tool can only use the task prompt and submission. It parses literal examples in the pinned dataset and sends their arguments to the existing Docker runner. Some prompts have no supported examples, so record callable-only checks separately. The agent can retry after a public failure. It never receives private tests or a final score. A separate process grades only completed development traces. This separation relies on trusted orchestration code and on the sandbox for untrusted submissions.
 
 Bound generation by both total output tokens and maximum attempts. The revision prompt contains only the original task, the latest candidate and bounded feedback. This costs fewer input tokens than an accumulating transcript but may discard useful context. Input tokens, output tokens, verifier calls and timings are recorded separately. A shared output cap is insufficient for a compute-matched claim.
+
+## First search space — implemented 2026-12-28
+
+The [search module](../src/itera/search.py) enumerates 12 configurations in a fixed order. For each per-call cap (512 or 256 output tokens), it includes six policies.
+
+- One attempt without public verification.
+- One attempt with verification. This measures tool overhead and connects the unchecked policy to the retry policies through single-setting changes.
+- Four policies permitting a second attempt after a failed check. Cross two revision instructions with two source history limits (3,000 or 512 characters).
+
+The original manual configuration is the starting point. Every candidate keeps the initial instruction and 512-token total output ceiling. A 256-token call cap leaves room for a retry but can truncate an otherwise correct first answer. A one-shot policy can leave budget unused. Measure actual input, output and tool costs separately.
+
+A mutation changes exactly one setting. Inactive revision settings retain their defaults, avoiding duplicate one-shot policies. The [tests](../tests/test_search.py) verify the entire graph is connected. A hillclimber that requires strict improvement may still stop at a tie or a local optimum. Enumerating all candidates makes that limitation testable on a small space. No candidate ranking or benchmark run is part of this step.
