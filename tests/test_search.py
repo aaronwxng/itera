@@ -7,7 +7,7 @@ import pytest
 from itera.agent import Check, Config, solve
 from itera.humaneval import Task
 from itera.inference import Generation
-from itera.search import CANDIDATES, MANUAL, REVISION, mutations
+from itera.search import CANDIDATES, MANUAL, REVISION, Score, mutations
 
 
 def test_exact_space_and_inactive_settings():
@@ -80,3 +80,15 @@ def test_every_candidate_runs_within_budget_after_failed_checks():
                 assert prompt.endswith(config.revision)
                 assert prompt.count("x" * 512) == 1
                 assert ("x" * 800 in prompt) == (config.history_chars == 3000)
+
+
+def test_objective_prioritizes_solves_then_total_tokens_then_checks():
+    current = Score(65, 40, 60, 2)
+    for better, reason in [
+        (Score(66, 500, 500, 100), "solved"),
+        (Score(65, 50, 49, 100), "tokens"),
+        (Score(65, 60, 40, 1), "checks"),
+    ]:
+        assert better.compare(current) == (True, reason)
+        assert current.compare(better) == (False, reason)
+    assert Score(65, 60, 40, 2).compare(current) == (False, "tie")

@@ -1,6 +1,6 @@
 """Deterministic candidates for the first small harness search."""
 
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from itertools import product
 
 from itera.agent import Config
@@ -45,3 +45,36 @@ def mutations(current: Config) -> tuple[Config, ...]:
         if sum(differences) == 1:
             neighbors.append(candidate)
     return tuple(neighbors)
+
+
+SEARCH_BUDGET = 4
+
+
+@dataclass(frozen=True)
+class Score:
+    solved: int
+    inputs: int
+    outputs: int
+    checks: int
+
+    def __post_init__(self):
+        if (
+            any(
+                type(n) is not int or n < 0
+                for n in (self.solved, self.inputs, self.outputs, self.checks)
+            )
+            or self.solved > 100
+        ):
+            raise ValueError("Invalid development score")
+
+    def compare(self, incumbent: Score) -> tuple[bool, str]:
+        """First unequal component decides. Keep the incumbent on exact ties."""
+        if self.solved != incumbent.solved:
+            return self.solved > incumbent.solved, "solved"
+        tokens = self.inputs + self.outputs
+        previous = incumbent.inputs + incumbent.outputs
+        if tokens != previous:
+            return tokens < previous, "tokens"
+        if self.checks != incumbent.checks:
+            return self.checks < incumbent.checks, "checks"
+        return False, "tie"

@@ -1,6 +1,6 @@
 # Itera architecture
 
-**Status.** Local inference, the evaluator and the manual agent runtime are implemented. The candidate space is implemented. Scoring and automated selection remain open. See the [roadmap](ROADMAP.md) for sequencing and [AGENTS.md](../AGENTS.md) for collaboration rules.
+**Status.** Local inference, the evaluator and the manual agent runtime are implemented. The candidate space is implemented. The scoring rule is implemented. Hillclimbing is next. See the [roadmap](ROADMAP.md) for sequencing and [AGENTS.md](../AGENTS.md) for collaboration rules.
 
 ## Experimental boundary
 
@@ -128,3 +128,7 @@ The [search module](../src/itera/search.py) enumerates 12 configurations in a fi
 The original manual configuration is the starting point. Every candidate keeps the initial instruction and 512-token total output ceiling. A 256-token call cap leaves room for a retry but can truncate an otherwise correct first answer. A one-shot policy can leave budget unused. Measure actual input, output and tool costs separately.
 
 A mutation changes exactly one setting. Inactive revision settings retain their defaults, avoiding duplicate one-shot policies. The [tests](../tests/test_search.py) verify the entire graph is connected. A hillclimber that requires strict improvement may still stop at a tie or a local optimum. Enumerating all candidates makes that limitation testable on a small space. No candidate ranking or benchmark run is part of this step.
+
+## Development objective and hillclimbing — 2026-12-28
+
+[Search v1](SEARCH.md) orders candidates by solves, then total tokens, then public checks. A weighted sum would require choosing how many tokens a solve is worth. A strict priority order avoids that conversion but can favor a costly single-task gain.

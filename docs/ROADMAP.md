@@ -2,7 +2,7 @@
 
 Can automated search improve an agent's ability to solve unseen coding problems and use computation efficiently while its model weights stay fixed?
 
-**Milestones 0–3 are complete.** The [manual agent](AGENT.md) and direct generation with identical extraction solved the same 65/100 development tasks. Fifteen revisions added cost without increasing correctness. Milestone 4 is underway. The next decision is how to score and accept a proposed change.
+**Milestones 0–3 are complete.** The [manual agent](AGENT.md) and direct generation with identical extraction solved the same 65/100 development tasks. Fifteen revisions added cost without increasing correctness. Milestone 4 is underway. The [scoring rules](SEARCH.md) are frozen. Hillclimbing is next.
 
 The planning horizon is three to four months alongside a full-time internship. Aim for an end-to-end experiment by roughly week 10. Protect time for final evaluation by deferring advanced work if needed.
 
@@ -49,7 +49,7 @@ See the [collaboration guidelines](../AGENTS.md) and [architecture proposal](ARC
 ## 4 — Automated optimization
 
 - [x] **4.1** Define a [finite search space](../src/itera/search.py) and test all valid one-setting changes from the manual agent and its alternatives.
-- [ ] **4.2** Freeze the development objective, tie handling, acceptance rule and search budget.
+- [x] **4.2** Freeze the development objective, tie handling, acceptance rule and search budget.
 - [ ] **4.3** Implement hillclimbing and replay decisions from recorded scores.
 - [ ] **4.4** Compare the search trajectory and cost with exhaustive evaluation of the same candidates.
 
