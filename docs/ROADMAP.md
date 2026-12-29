@@ -57,7 +57,7 @@ See the [collaboration guidelines](../AGENTS.md) and [architecture proposal](ARC
 
 - [x] **5.1 — Custom agent integration.** Share search mechanics with the coding experiment and verify a [second domain](INTEGRATION.md) using a custom benchmark and evaluator.
 - [x] **5.2.1 — Bounded execution graphs.** Validate workflow transitions, trace a planning call and replay the manual retry policy. See the [graph guide](GRAPHS.md).
-- [ ] **5.2.2 — Graph mutations (optional).** Define valid one-step edits and compare new strategies against the existing loop under equal search budgets before expanding the search space.
+- [x] **5.2.2 — Graph mutations.** Verify two reversible edits and [compare two policies per family](GRAPHS.md#paired-development-pilot) on ten development tasks. Retain the original search space.
 - [ ] **6 — Infrastructure and scaling.** Profile the workload. Address measured bottlenecks with concurrency, resource-aware scheduling or caching. Test checkpoint recovery and verify that resumed runs preserve task outcomes and accounting.
 
 Distributed execution, fine-tuning and advanced inference optimization are stretch goals. Fine-tuning would require a separate experiment from the fixed-weight comparison.

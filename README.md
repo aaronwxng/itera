@@ -79,7 +79,7 @@ The [hillclimber](src/itera/search.py) explored four of 12 configurations using 
 
 ## Configurable workflows
 
-The [graph runner](docs/GRAPHS.md) supports planning, generation, public checks and revision under shared token and transition limits. Its retry workflow matched all 100 saved manual traces in offline replay. The plan-first workflow is available for future experiments.
+The [graph runner](docs/GRAPHS.md) supports planning, generation, public checks and revision under shared token and transition limits. Its retry workflow matched all 100 saved manual traces in offline replay. Two reversible edits toggle planning and revision. In a [ten-task pilot](docs/GRAPHS.md#results), the best plan-first policy solved four problems and the best linear policy solved seven.
 
 ## What comes next
 

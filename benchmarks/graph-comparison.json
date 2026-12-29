@@ -1,0 +1,38 @@
+{
+  "scores": {
+    "retry": {
+      "solved": 7,
+      "inputs": 2568,
+      "outputs": 2196,
+      "checks": 12
+    },
+    "single": {
+      "solved": 7,
+      "inputs": 1809,
+      "outputs": 1719,
+      "checks": 10
+    },
+    "plan_retry": {
+      "solved": 4,
+      "inputs": 7302,
+      "outputs": 2931,
+      "checks": 17
+    },
+    "plan_single": {
+      "solved": 2,
+      "inputs": 4363,
+      "outputs": 2106,
+      "checks": 10
+    }
+  },
+  "winners": {
+    "linear": {
+      "policy": "single",
+      "reason": "tokens"
+    },
+    "planned": {
+      "policy": "plan_retry",
+      "reason": "solved"
+    }
+  }
+}

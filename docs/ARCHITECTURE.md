@@ -145,4 +145,10 @@ The original loop could revise an answer after a failed check. It could not spen
 
 Validation follows reachable edges from the first node and checks action prerequisites in linear time. Verification can loop back to a code-producing action on failure. The transition bound prevents an infinite sequence of zero-token calls. The inference and tool backends remain responsible for individual call timeouts. Keeping both runners preserves experiment reproducibility but creates a risk of drift. Parity tests cover both success and failure paths.
 
-Replaying the 100 saved manual development traces with their recorded generations and public checks matched the original runner's model requests, check inputs, output limits, submitted source and stopping reasons. This was an offline control-flow check. Planning has only been tested with stand-ins. Its cost and correctness on real tasks are open questions.
+Replaying the 100 saved manual development traces with their recorded generations and public checks matched the original runner's model requests, check inputs, output limits, submitted source and stopping reasons. This was an offline control-flow check. The subsequent pilot below tests planning on real tasks.
+
+## Graph mutations — implemented 2026-12-29
+
+Restrict mutations to four canonical workflows. Toggle the planning stage or the revision branch as a unit. Arbitrary edge rewrites risk invalid transitions or unreachable nodes and complicate interpretation. The trade-off is that custom graphs outside this family require their own mutation rules. The existing configuration search and its frozen scores are unchanged.
+
+In the [ten-task pilot](GRAPHS.md#results), each family had two evaluations and the same per-task output cap. The best linear workflow solved seven tasks and the best planned workflow solved four. Planning spent additional input tokens and calls. There is no evidence here to justify expanding the main search space. The sample is small and was already used for development.
