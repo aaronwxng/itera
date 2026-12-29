@@ -77,6 +77,10 @@ The [hillclimber](src/itera/search.py) explored four of 12 configurations using 
 
 [Exhaustive search](docs/SEARCH.md#exhaustive-comparison) checked all 12 configurations and selected the same strategy. Hillclimbing evaluated four configurations. The first four in enumeration order also included the winner. These results apply to the development split only.
 
+## Configurable workflows
+
+The [graph runner](docs/GRAPHS.md) supports planning, generation, public checks and revision under shared token and transition limits. Its retry workflow matched all 100 saved manual traces in offline replay. The plan-first workflow is available for future experiments.
+
 ## What comes next
 
 After validation, the final experiment will compare direct generation, a hand-written harness and the selected strategy on held-out tasks. Search costs will be reported separately from the cost of running each strategy.

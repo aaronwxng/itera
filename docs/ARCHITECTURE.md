@@ -138,3 +138,11 @@ A mutation changes exactly one setting. Inactive revision settings retain their 
 The original experiment tests harness optimization on unseen coding tasks. The [Python interface](INTEGRATION.md) extends the project to other trusted agents. Both paths use the same ordered scan and first-improvement search. The coding experiment retains its original configuration order, budget and correctness-first scoring rule. The generic API maximizes mean reward. It does not infer a trade-off between cost and correctness.
 
 Ordinary functions keep adapters independent of MLX and Docker. A service or plugin registry would add deployment and discovery work before there is evidence those are needed. The trade-off is that user callbacks share a process and require trust. The synthetic routing example verifies integration mechanics only. Both recorded coding searches replay unchanged.
+
+## Bounded execution graphs — implemented 2026-12-29
+
+The original loop could revise an answer after a failed check. It could not spend a separate model call on planning or route a failed check to fresh generation. The opt-in [graph runner](GRAPHS.md) represents those choices with immutable nodes and named edges. It shares prompts and extraction rules with the existing loop. The frozen 12-policy search continues to use the original runtime.
+
+Validation follows reachable edges from the first node and checks action prerequisites in linear time. Verification can loop back to a code-producing action on failure. The transition bound prevents an infinite sequence of zero-token calls. The inference and tool backends remain responsible for individual call timeouts. Keeping both runners preserves experiment reproducibility but creates a risk of drift. Parity tests cover both success and failure paths.
+
+Replaying the 100 saved manual development traces with their recorded generations and public checks matched the original runner's model requests, check inputs, output limits, submitted source and stopping reasons. This was an offline control-flow check. Planning has only been tested with stand-ins. Its cost and correctness on real tasks are open questions.

@@ -57,6 +57,13 @@ class Result:
         return unwrap_fence(self.turns[-1].generation.text)
 
 
+def revision_prompt(initial: str, source: str, check: Check, config: Config) -> str:
+    return (
+        f"{initial}\nPrevious submission:\n{source[: config.history_chars]}\n"
+        f"Public check: {check.status} {check.feedback[:512]}\n{config.revision}"
+    )
+
+
 def solve(
     task: Task,
     model: Inference,
@@ -86,7 +93,4 @@ def solve(
             return Result(tuple(turns), "budget")
         if len(turns) >= config.attempts:
             return Result(tuple(turns), "attempt_limit")
-        prompt = (
-            f"{initial}\nPrevious submission:\n{source[: config.history_chars]}\n"
-            f"Public check: {check.status} {check.feedback[:512]}\n{config.revision}"
-        )
+        prompt = revision_prompt(initial, source, check, config)
