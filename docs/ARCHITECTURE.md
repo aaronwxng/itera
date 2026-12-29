@@ -132,3 +132,9 @@ A mutation changes exactly one setting. Inactive revision settings retain their 
 ## Development objective and hillclimbing — 2026-12-28
 
 [Search v1](SEARCH.md) orders candidates by solves, then total tokens, then public checks. A weighted sum would require choosing how many tokens a solve is worth. A strict priority order avoids that conversion but can favor a costly single-task gain. First improvement under four distinct evaluations avoids scoring every neighbor up front. A callback supplies scores, so the same loop can replay reports offline. The verified run used cached and newly measured development data. The [exhaustive comparison](SEARCH.md#exhaustive-comparison) confirmed the same winner across all 12 candidates. Enumeration costs more logical evaluations but gives a reference optimum for this finite space. To limit new work, the collector shares first responses, exact revision requests and public checks within tasks. The separate grader caches raw answer hashes by task. This assumes stable decoding and grading. We report logical strategy costs and incremental work separately.
+
+## Custom agent integration — implemented 2026-12-28
+
+The original experiment tests harness optimization on unseen coding tasks. The [Python interface](INTEGRATION.md) extends the project to other trusted agents. Both paths use the same ordered scan and first-improvement search. The coding experiment retains its original configuration order, budget and correctness-first scoring rule. The generic API maximizes mean reward. It does not infer a trade-off between cost and correctness.
+
+Ordinary functions keep adapters independent of MLX and Docker. A service or plugin registry would add deployment and discovery work before there is evidence those are needed. The trade-off is that user callbacks share a process and require trust. The synthetic routing example verifies integration mechanics only. Both recorded coding searches replay unchanged.

@@ -1,0 +1,50 @@
+# Optimize a Python agent
+
+An adapter tells Itera how to call your agent and what counts as success. For example, a support workflow can route low-confidence predictions to a human. The [runnable example](../examples/routing.py) uses four synthetic classifier outputs to test three thresholds.
+
+```python
+from operator import eq
+import itera
+
+
+def route(prediction, threshold):
+    queue, confidence = prediction
+    return queue if confidence >= threshold else "human"
+
+
+result = itera.optimize(
+    agent=route,
+    benchmark=[
+        itera.Example(("billing", 0.95), "billing"),
+        itera.Example(("account", 0.75), "account"),
+        itera.Example(("billing", 0.55), "human"),
+        itera.Example(("account", 0.35), "human"),
+    ],
+    evaluator=eq,
+    search_space=[0.4, 0.6, 0.8],
+    budget=3,
+)
+print(result.best_config, result.best_score)  # 0.6 1.0
+```
+
+The first threshold gets three cases right. The middle one gets all four right. The last one escalates a case that should have gone to the account queue. These are development scores on a toy fixture. Set aside independent examples before selecting a policy for deployment.
+
+## Integration contract
+
+- **Agent** — `agent(input, config)` returns a prediction. Wrap an existing class or API client in this function. Reset state between cases and treat inputs as read-only.
+- **Benchmark** — a finite nonempty iterable of `itera.Example(input, expected)`. Only the input is passed to the agent. The iterable is materialized once and reused.
+- **Evaluator** — `evaluator(prediction, expected)` returns a finite number or Boolean. Higher mean reward wins. Exact ties keep the current configuration. For cost-sensitive tasks, return usage alongside predictions and define how the evaluator accounts for it.
+- **Search space** — a finite ordered iterable of distinct hashable settings. Use tuples or frozen dataclasses for multiple knobs. The first setting is the baseline. To evaluate only that setting, set `budget=1`.
+- **Budget** — maximum number of distinct configurations, including the baseline. Three settings and four examples allow 12 agent calls. Enforce token limits, timeouts and spend limits in your adapter.
+- **Results** — inspect `best_config`, `best_score`, `scores`, `decisions` and `stop`. Exceptions propagate so a failed evaluation cannot silently become a score.
+
+The default scan follows the supplied order. For hillclimbing, supply a function returning a finite ordered list of neighbors for each setting. For the example above, define this function first and add `neighbors=nearby` to the call.
+
+```python
+def nearby(c):
+    return {0.4: [0.6], 0.6: [0.4, 0.8], 0.8: [0.6]}[c]
+```
+
+Search restarts on the first strict improvement and reuses scores within the run. A local optimum may miss better configurations elsewhere. Use a stable evaluation protocol for noisy agents.
+
+**Trust boundary.** Callbacks run locally with your own permissions. Use trusted code and mock external side effects. The HumanEval+ sandbox applies only to the dedicated coding runner. Never execute generated programs directly in a callback. Itera cannot automatically discover an external agent's settings, supply a grading rule or guarantee improvement.

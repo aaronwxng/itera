@@ -8,6 +8,16 @@ An agent’s *harness* decides when to call the model, what feedback to keep and
 
 [Results](#manual-agent) · [Architecture](#architecture) · [Quickstart](#quickstart) · [Roadmap](docs/ROADMAP.md)
 
+## Try your own agent
+
+Wrap a trusted Python agent as a function of an input and a configuration. Supply labeled development examples, a scoring function and an ordered set of configurations. Itera evaluates each configuration on the same inputs and keeps the highest mean score.
+
+```bash
+uv run --locked python examples/routing.py
+```
+
+The [ticket routing example](examples/routing.py) tunes an escalation threshold on four synthetic cases without a model or Docker. See [the integration guide](docs/INTEGRATION.md) for the API, budgets and limitations.
+
 ## Manual agent
 
 **Did revising failed answers help?** On 100 HumanEval+ development tasks, the [manual agent](src/itera/agent.py) solved the same 65 problems as direct generation. Both strategies used the same output extraction rule and a 512-token output cap per task.

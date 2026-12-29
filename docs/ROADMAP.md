@@ -2,7 +2,7 @@
 
 Can automated search improve an agent's ability to solve unseen coding problems and use computation efficiently while its model weights stay fixed?
 
-**Milestones 0–4 are complete.** The [manual agent](AGENT.md) and direct generation with identical extraction solved the same 65/100 development tasks. Fifteen revisions added cost without increasing correctness. [Hillclimbing and exhaustive search](SEARCH.md#exhaustive-comparison) both selected direct generation on the development split. Decide whether to pursue optional work or prioritize the final evaluation.
+**Milestones 0–4 are complete.** The [manual agent](AGENT.md) and direct generation with identical extraction solved the same 65/100 development tasks. Fifteen revisions added cost without increasing correctness. [Hillclimbing and exhaustive search](SEARCH.md#exhaustive-comparison) both selected direct generation on the development split. Milestone 5 now includes a reusable Python interface. The original held-out evaluation remains pending.
 
 The planning horizon is three to four months alongside a full-time internship. Aim for an end-to-end experiment by roughly week 10. Protect time for final evaluation by deferring advanced work if needed.
 
@@ -55,7 +55,8 @@ See the [collaboration guidelines](../AGENTS.md) and [architecture proposal](ARC
 
 ## Advanced work, subject to evidence and time
 
-- [ ] **5 — Architecture search.** If fixed configurations limit useful experiments, explore bounded execution graphs, evolutionary search or multiple objectives. Compare each addition with the simpler search under equal search budgets.
+- [x] **5.1 — Custom agent integration.** Share search mechanics with the coding experiment and verify a [second domain](INTEGRATION.md) using a custom benchmark and evaluator.
+- [ ] **5.2 — Architecture search (optional).** If fixed configurations limit useful experiments, explore bounded execution graphs, evolutionary search or multiple objectives. Compare each addition with the simpler search under equal search budgets.
 - [ ] **6 — Infrastructure and scaling.** Profile the workload. Address measured bottlenecks with concurrency, resource-aware scheduling or caching. Test checkpoint recovery and verify that resumed runs preserve task outcomes and accounting.
 
 Distributed execution, fine-tuning and advanced inference optimization are stretch goals. Fine-tuning would require a separate experiment from the fixed-weight comparison.
