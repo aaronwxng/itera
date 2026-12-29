@@ -1,0 +1,223 @@
+{
+  "scores": [
+    {
+      "solved": 65,
+      "inputs": 17896,
+      "outputs": 16513,
+      "checks": 0
+    },
+    {
+      "solved": 65,
+      "inputs": 17896,
+      "outputs": 16513,
+      "checks": 100
+    },
+    {
+      "solved": 65,
+      "inputs": 23583,
+      "outputs": 19504,
+      "checks": 115
+    },
+    {
+      "solved": 65,
+      "inputs": 22910,
+      "outputs": 19283,
+      "checks": 115
+    },
+    {
+      "solved": 65,
+      "inputs": 23718,
+      "outputs": 19592,
+      "checks": 115
+    },
+    {
+      "solved": 65,
+      "inputs": 23045,
+      "outputs": 19781,
+      "checks": 115
+    },
+    {
+      "solved": 55,
+      "inputs": 17896,
+      "outputs": 15253,
+      "checks": 0
+    },
+    {
+      "solved": 55,
+      "inputs": 17896,
+      "outputs": 15253,
+      "checks": 100
+    },
+    {
+      "solved": 55,
+      "inputs": 31348,
+      "outputs": 21723,
+      "checks": 129
+    },
+    {
+      "solved": 59,
+      "inputs": 29286,
+      "outputs": 21555,
+      "checks": 129
+    },
+    {
+      "solved": 55,
+      "inputs": 31609,
+      "outputs": 22052,
+      "checks": 129
+    },
+    {
+      "solved": 57,
+      "inputs": 29547,
+      "outputs": 21907,
+      "checks": 129
+    }
+  ],
+  "hillclimb": {
+    "order": [
+      2,
+      1,
+      0,
+      6
+    ],
+    "winner": 0,
+    "stop": "local_optimum",
+    "inputs": 77271,
+    "outputs": 67783,
+    "checks": 215,
+    "decisions": [
+      {
+        "from": 2,
+        "to": 1,
+        "accepted": true,
+        "reason": "tokens"
+      },
+      {
+        "from": 1,
+        "to": 0,
+        "accepted": true,
+        "reason": "checks"
+      },
+      {
+        "from": 0,
+        "to": 1,
+        "accepted": false,
+        "reason": "checks"
+      },
+      {
+        "from": 0,
+        "to": 6,
+        "accepted": false,
+        "reason": "solved"
+      }
+    ]
+  },
+  "exhaustive": {
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "winner": 0,
+    "stop": "exhausted",
+    "inputs": 286630,
+    "outputs": 228929,
+    "checks": 1176,
+    "decisions": [
+      {
+        "from": 0,
+        "to": 1,
+        "accepted": false,
+        "reason": "checks"
+      },
+      {
+        "from": 0,
+        "to": 2,
+        "accepted": false,
+        "reason": "tokens"
+      },
+      {
+        "from": 0,
+        "to": 3,
+        "accepted": false,
+        "reason": "tokens"
+      },
+      {
+        "from": 0,
+        "to": 4,
+        "accepted": false,
+        "reason": "tokens"
+      },
+      {
+        "from": 0,
+        "to": 5,
+        "accepted": false,
+        "reason": "tokens"
+      },
+      {
+        "from": 0,
+        "to": 6,
+        "accepted": false,
+        "reason": "solved"
+      },
+      {
+        "from": 0,
+        "to": 7,
+        "accepted": false,
+        "reason": "solved"
+      },
+      {
+        "from": 0,
+        "to": 8,
+        "accepted": false,
+        "reason": "solved"
+      },
+      {
+        "from": 0,
+        "to": 9,
+        "accepted": false,
+        "reason": "solved"
+      },
+      {
+        "from": 0,
+        "to": 10,
+        "accepted": false,
+        "reason": "solved"
+      },
+      {
+        "from": 0,
+        "to": 11,
+        "accepted": false,
+        "reason": "solved"
+      }
+    ]
+  },
+  "prefix": {
+    "order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "winner": 0,
+    "inputs": 82285,
+    "outputs": 71813,
+    "checks": 330
+  },
+  "incremental_cost": {
+    "model_calls": 134,
+    "inputs": 57695,
+    "outputs": 30478,
+    "checks": 196,
+    "grades": 75
+  }
+}

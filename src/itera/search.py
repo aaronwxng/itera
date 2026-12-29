@@ -119,3 +119,17 @@ def hillclimb(
                 break
         else:
             return SearchResult(current, scores, decisions, "local_optimum")
+
+
+def exhaustive(evaluate: Callable[[Config], Score]) -> SearchResult:
+    """Visit each policy once, keeping the earlier policy on an exact tie."""
+    current = CANDIDATES[0]
+    scores = {current: evaluate(current)}
+    decisions = []
+    for candidate in CANDIDATES[1:]:
+        scores[candidate] = evaluate(candidate)
+        accepted, reason = scores[candidate].compare(scores[current])
+        decisions.append(Decision(current, candidate, accepted, reason))
+        if accepted:
+            current = candidate
+    return SearchResult(current, scores, decisions, "exhausted")

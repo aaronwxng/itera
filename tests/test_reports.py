@@ -119,3 +119,44 @@ def test_search_rejects_incomplete_or_failed_reports(tmp_path, monkeypatch):
     )
     with pytest.raises(ValueError):
         read(report.name, ["HumanEval/120"])
+
+
+def test_exhaustive_comparison_replays_the_frozen_search(monkeypatch):
+    monkeypatch.syspath_prepend(str(BENCHMARKS))
+    compare = run_path(str(BENCHMARKS / "compare.py"))["compare"]
+    report = compare()
+    assert report == json.loads((BENCHMARKS / "comparison.json").read_text())
+    frozen = json.loads((BENCHMARKS / "hillclimb.json").read_text())
+    order = report["hillclimb"]["order"]
+    assert [report["scores"][i] for i in order] == [
+        e["score"] for e in frozen["evaluations"]
+    ]
+    assert report["hillclimb"]["winner"] == order[frozen["winner"]]
+    assert report["exhaustive"]["order"] == list(range(12))
+    assert len(report["prefix"]["order"]) == len(order) == 4
+    for key in ("hillclimb", "exhaustive", "prefix"):
+        strategy = report[key]
+        for metric in ("inputs", "outputs", "checks"):
+            assert strategy[metric] == sum(
+                report["scores"][i][metric] for i in strategy["order"]
+            )
+
+    def objective(i):
+        s = report["scores"][i]
+        return -s["solved"], s["inputs"] + s["outputs"], s["checks"]
+
+    assert report["exhaustive"]["winner"] == min(range(12), key=objective)
+
+
+def test_exhaustive_trace_has_no_submission_or_feedback():
+    _, *rows = map(
+        json.loads, (BENCHMARKS / "exhaustive.jsonl").read_text().splitlines()
+    )
+    assert len(rows) == 800
+    for row in rows:
+        assert row["fresh_checks"] <= len(row["turns"])
+        if row["fresh_revision"]:
+            assert len(row["turns"]) == 2
+        for turn in row["turns"]:
+            assert "text" not in turn["generation"]
+            assert "feedback" not in turn["check"]

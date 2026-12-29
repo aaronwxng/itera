@@ -65,9 +65,11 @@ Saving responses before grading lets us replay a run under a different evaluatio
 
 The [hillclimber](src/itera/search.py) explored four of 12 configurations using recorded development scores. It selected one 512-token attempt without public checks. That strategy matched the manual agent’s 65 solves while using 8,678 fewer tokens. A 256-token cap reduced the score to 55. [Replay the search](docs/SEARCH.md) to inspect the cost accounting and each accepted or rejected change.
 
+[Exhaustive search](docs/SEARCH.md#exhaustive-comparison) checked all 12 configurations and selected the same strategy. Hillclimbing evaluated four configurations. The first four in enumeration order also included the winner. These results apply to the development split only.
+
 ## What comes next
 
-The next experiment will compare hillclimbing with exhaustive evaluation of all 12 configurations. After validation, the final experiment will compare direct generation, a hand-written harness and the selected strategy on held-out tasks. Search costs will be reported separately from the cost of running each strategy.
+After validation, the final experiment will compare direct generation, a hand-written harness and the selected strategy on held-out tasks. Search costs will be reported separately from the cost of running each strategy.
 
 ## Quickstart
 

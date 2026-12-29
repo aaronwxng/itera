@@ -7,7 +7,15 @@ import pytest
 from itera.agent import Check, Config, solve
 from itera.humaneval import Task
 from itera.inference import Generation
-from itera.search import CANDIDATES, MANUAL, REVISION, Score, hillclimb, mutations
+from itera.search import (
+    CANDIDATES,
+    MANUAL,
+    REVISION,
+    Score,
+    exhaustive,
+    hillclimb,
+    mutations,
+)
 
 
 def test_exact_space_and_inactive_settings():
@@ -130,3 +138,24 @@ def test_invalid_scores_and_failed_evaluation():
         Score(1, -1, 0, 0)
     with pytest.raises(RuntimeError, match="offline"):
         hillclimb(Mock(side_effect=RuntimeError("offline")))
+
+
+def test_exhaustive_visits_once_in_order_and_keeps_first_tie():
+    evaluate = Mock(return_value=Score(65, 100, 20, 0))
+    result = exhaustive(evaluate)
+    assert [args.args[0] for args in evaluate.call_args_list] == list(CANDIDATES)
+    assert len(result.decisions) == len(CANDIDATES) - 1
+    assert all(d.reason == "tie" and not d.accepted for d in result.decisions)
+    assert result.winner == CANDIDATES[0]
+    assert result.stop == "exhausted"
+
+
+def test_exhaustive_can_cross_a_plateau():
+    target = CANDIDATES[-1]
+    assert target not in mutations(MANUAL)
+
+    def evaluate(c):
+        return Score(66 if c == target else 65, 100, 20, 0)
+
+    assert hillclimb(evaluate, budget=len(CANDIDATES)).winner == MANUAL
+    assert exhaustive(evaluate).winner == target
