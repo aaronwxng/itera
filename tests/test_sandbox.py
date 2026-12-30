@@ -107,3 +107,22 @@ def test_agent_revises_from_public_example():
     assert result.turns[0].check.status == "wrong_example"
     assert "f(4) should return 5." in model.generate.call_args.args[0]
     assert result.source == "def f(n): return n + 1"
+
+
+def test_worker_profile_matches_plain_output():
+    import json
+
+    from itera.grading import WORKER
+    from itera.sandbox import RunTiming
+
+    payload = json.dumps(["def f(n): return n+1", "f", [[2], [3]]]).encode()
+    timing = RunTiming()
+    status, data = run(WORKER, payload, timing=timing)
+    ready, metrics, answers = data.split(b"\n", 2)
+    assert ready == b"ready"
+    assert (status, answers) == run(WORKER, payload) == ("ok", b"[3, 4]\n")
+    sample = json.loads(metrics)
+    assert 0 < timing.first_output_s < timing.total_s
+    assert 0 < timing.cleanup_s < timing.total_s
+    assert 0 < sample["execution_s"] < timing.total_s
+    assert sample["peak_rss_kib"] > 0 and sample["cpu_s"] >= 0

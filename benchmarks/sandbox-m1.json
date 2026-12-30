@@ -1,0 +1,1093 @@
+{
+  "settings": {
+    "dataset": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101",
+    "image": "python@sha256:1a3c6dbfd2173971abba880c3cc2ec4643690901f6ad6742d0827bae6cefc925",
+    "options": [
+      "--pull=never",
+      "--network=none",
+      "--read-only",
+      "--user=65534:65534",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--memory=256m",
+      "--memory-swap=256m",
+      "--cpus=1",
+      "--pids-limit=16",
+      "--ipc=none",
+      "--ulimit=nofile=64:64",
+      "--ulimit=core=0",
+      "--log-driver=none",
+      "--ulimit=cpu=10:10"
+    ],
+    "seconds": 12,
+    "output_bytes": 4194304,
+    "docker": "29.4.2",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.14.2",
+    "chip": "Apple M1 Pro",
+    "files": {
+      "profile_sandbox.py": "052918ecaf16c913a0f54417245dfaa52e4505f34409df926fdb9c91b5683e1f",
+      "profiling.py": "a9f7a443bf9acfacc39d77c783afa3b9fd10b1f94e6d402c88aab4a5754ecb91",
+      "sandbox.py": "e32e5fe63c880098d4d47396dd2e58941b7da782bbc0bc7f83fa8508a220de4e",
+      "_worker.py": "0c7e1f7b5fe9a7928ddff131df2738679e921facf3191e5cfd52421455b45b6e"
+    }
+  },
+  "warmup": {
+    "first_output_s": 0.20518295909278095,
+    "cleanup_s": 0.07582762488164008,
+    "total_s": 0.3117998749949038,
+    "status": "returned",
+    "execution_s": 7.670799095649272e-05,
+    "cpu_s": 0.0,
+    "peak_rss_kib": 19708
+  },
+  "elapsed_s": 40.250962832942605,
+  "summary": {
+    "total_s": {
+      "count": 100,
+      "mean": 0.4013657996151596,
+      "p50": 0.2826242079026997,
+      "p95": 0.7952249171212316,
+      "p99": 2.292312915902585
+    },
+    "first_output_s": {
+      "count": 100,
+      "mean": 0.19985327251721174,
+      "p50": 0.19302620901726186,
+      "p95": 0.23066254099830985,
+      "p99": 0.2874615420587361
+    },
+    "cleanup_s": {
+      "count": 100,
+      "mean": 0.04566001168685034,
+      "p50": 0.039205666864290833,
+      "p95": 0.07647783402353525,
+      "p99": 0.07811012491583824
+    },
+    "execution_s": {
+      "count": 100,
+      "mean": 0.12131213794040377,
+      "p50": 0.0010418750025564805,
+      "p95": 0.5260278750065481,
+      "p99": 2.0299510009936057
+    },
+    "cpu_s": {
+      "count": 100,
+      "mean": 0.12073403260000001,
+      "p50": 0.001000917000000004,
+      "p95": 0.523535789,
+      "p99": 2.0253420760000003
+    },
+    "peak_rss_kib": {
+      "count": 100,
+      "mean": 20992.6,
+      "p50": 19732,
+      "p95": 23868,
+      "p99": 24240
+    },
+    "worker_cpu_percent": 99.5234563084794,
+    "attempts_per_s": 2.48441261927173
+  },
+  "rows": [
+    {
+      "task_id": "HumanEval/120",
+      "first_output_s": 0.19048937503248453,
+      "cleanup_s": 0.03952866606414318,
+      "total_s": 0.2881777910515666,
+      "status": "returned",
+      "execution_s": 0.026959958995576017,
+      "cpu_s": 0.026997999999999994,
+      "peak_rss_kib": 23716
+    },
+    {
+      "task_id": "HumanEval/14",
+      "first_output_s": 0.20092666684649885,
+      "cleanup_s": 0.04130462510511279,
+      "total_s": 0.36800791695713997,
+      "status": "returned",
+      "execution_s": 0.09229187500022817,
+      "cpu_s": 0.092003625,
+      "peak_rss_kib": 23592
+    },
+    {
+      "task_id": "HumanEval/39",
+      "first_output_s": 0.20192691683769226,
+      "cleanup_s": 0.07530137500725687,
+      "total_s": 5.387226583901793,
+      "status": "returned",
+      "execution_s": 5.077759335996234,
+      "cpu_s": 5.0627021480000005,
+      "peak_rss_kib": 19712
+    },
+    {
+      "task_id": "HumanEval/78",
+      "first_output_s": 0.19132195902056992,
+      "cleanup_s": 0.03720491682179272,
+      "total_s": 0.25766158383339643,
+      "status": "returned",
+      "execution_s": 0.002019624997046776,
+      "cpu_s": 0.0028344170000000057,
+      "peak_rss_kib": 19732
+    },
+    {
+      "task_id": "HumanEval/54",
+      "first_output_s": 0.19868154195137322,
+      "cleanup_s": 0.03848750004544854,
+      "total_s": 0.2754087089560926,
+      "status": "returned",
+      "execution_s": 0.0028019590099575,
+      "cpu_s": 0.0029887499999999984,
+      "peak_rss_kib": 19736
+    },
+    {
+      "task_id": "HumanEval/23",
+      "first_output_s": 0.2182555829640478,
+      "cleanup_s": 0.0365434589330107,
+      "total_s": 0.28406766685657203,
+      "status": "returned",
+      "execution_s": 0.00024829100584611297,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19740
+    },
+    {
+      "task_id": "HumanEval/136",
+      "first_output_s": 0.1777890829835087,
+      "cleanup_s": 0.03862337511964142,
+      "total_s": 0.24520145799033344,
+      "status": "returned",
+      "execution_s": 0.0015200829948298633,
+      "cpu_s": 0.0010005419999999932,
+      "peak_rss_kib": 19740
+    },
+    {
+      "task_id": "HumanEval/118",
+      "first_output_s": 0.18630133313126862,
+      "cleanup_s": 0.03707208298146725,
+      "total_s": 0.25185758294537663,
+      "status": "returned",
+      "execution_s": 0.0005864999984623864,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19712
+    },
+    {
+      "task_id": "HumanEval/108",
+      "first_output_s": 0.19374920800328255,
+      "cleanup_s": 0.0372510829474777,
+      "total_s": 0.2884519579820335,
+      "status": "invalid_source",
+      "execution_s": 0.000201083006686531,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19740
+    },
+    {
+      "task_id": "HumanEval/1",
+      "first_output_s": 0.18176333303563297,
+      "cleanup_s": 0.04103583283722401,
+      "total_s": 0.28985208296217024,
+      "status": "returned",
+      "execution_s": 0.036958708995371126,
+      "cpu_s": 0.036991291999999995,
+      "peak_rss_kib": 23472
+    },
+    {
+      "task_id": "HumanEval/7",
+      "first_output_s": 0.20177425001747906,
+      "cleanup_s": 0.03981887479312718,
+      "total_s": 0.2961669999640435,
+      "status": "returned",
+      "execution_s": 0.026899833988863975,
+      "cpu_s": 0.026988416,
+      "peak_rss_kib": 23468
+    },
+    {
+      "task_id": "HumanEval/104",
+      "first_output_s": 0.19701441703364253,
+      "cleanup_s": 0.03568149986676872,
+      "total_s": 0.26219233404845,
+      "status": "runtime_error",
+      "execution_s": 0.0001569580053910613,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19724
+    },
+    {
+      "task_id": "HumanEval/135",
+      "first_output_s": 0.19412745791487396,
+      "cleanup_s": 0.04169729119166732,
+      "total_s": 0.26597995799966156,
+      "status": "returned",
+      "execution_s": 0.00040908298979047686,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19736
+    },
+    {
+      "task_id": "HumanEval/162",
+      "first_output_s": 0.21844837488606572,
+      "cleanup_s": 0.03963687503710389,
+      "total_s": 0.28853370784781873,
+      "status": "returned",
+      "execution_s": 0.0009527920046821237,
+      "cpu_s": 0.0009995419999999922,
+      "peak_rss_kib": 19728
+    },
+    {
+      "task_id": "HumanEval/19",
+      "first_output_s": 0.18086016713641584,
+      "cleanup_s": 0.03718400001525879,
+      "total_s": 0.24547229195013642,
+      "status": "invalid_source",
+      "execution_s": 8.458300726488233e-05,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19736
+    },
+    {
+      "task_id": "HumanEval/121",
+      "first_output_s": 0.1958972499705851,
+      "cleanup_s": 0.07757012499496341,
+      "total_s": 0.30164233315736055,
+      "status": "returned",
+      "execution_s": 0.0007881659985287115,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19728
+    },
+    {
+      "task_id": "HumanEval/155",
+      "first_output_s": 0.2175839578267187,
+      "cleanup_s": 0.040967958979308605,
+      "total_s": 0.2884629999753088,
+      "status": "returned",
+      "execution_s": 0.0017537910025566816,
+      "cpu_s": 0.001953166000000006,
+      "peak_rss_kib": 19720
+    },
+    {
+      "task_id": "HumanEval/29",
+      "first_output_s": 0.19501833384856582,
+      "cleanup_s": 0.038984041195362806,
+      "total_s": 0.28815224999561906,
+      "status": "returned",
+      "execution_s": 0.027061000000685453,
+      "cpu_s": 0.026998792000000008,
+      "peak_rss_kib": 23728
+    },
+    {
+      "task_id": "HumanEval/141",
+      "first_output_s": 0.18817287497222424,
+      "cleanup_s": 0.0734342080540955,
+      "total_s": 0.2886212910525501,
+      "status": "returned",
+      "execution_s": 0.0005767500115325674,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19728
+    },
+    {
+      "task_id": "HumanEval/157",
+      "first_output_s": 0.1733638329897076,
+      "cleanup_s": 0.03754854202270508,
+      "total_s": 0.27098629204556346,
+      "status": "returned",
+      "execution_s": 0.00048404099652543664,
+      "cpu_s": 0.0010008330000000065,
+      "peak_rss_kib": 19720
+    },
+    {
+      "task_id": "HumanEval/41",
+      "first_output_s": 0.19102449994534254,
+      "cleanup_s": 0.043312083929777145,
+      "total_s": 0.26373670902103186,
+      "status": "returned",
+      "execution_s": 0.00011183301103301346,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19736
+    },
+    {
+      "task_id": "HumanEval/82",
+      "first_output_s": 0.19081712490879,
+      "cleanup_s": 0.07581000006757677,
+      "total_s": 0.2960614589974284,
+      "status": "returned",
+      "execution_s": 0.000578958002733998,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19732
+    },
+    {
+      "task_id": "HumanEval/119",
+      "first_output_s": 0.2337224578950554,
+      "cleanup_s": 0.041040207957848907,
+      "total_s": 0.3324703329708427,
+      "status": "returned",
+      "execution_s": 0.0006719170050928369,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19720
+    },
+    {
+      "task_id": "HumanEval/48",
+      "first_output_s": 0.18899099994450808,
+      "cleanup_s": 0.07491545891389251,
+      "total_s": 0.2886374997906387,
+      "status": "returned",
+      "execution_s": 0.0004144160047871992,
+      "cpu_s": 0.0010002919999999998,
+      "peak_rss_kib": 19720
+    },
+    {
+      "task_id": "HumanEval/103",
+      "first_output_s": 0.18130824994295835,
+      "cleanup_s": 0.03609291696920991,
+      "total_s": 1.0200966249685735,
+      "status": "returned",
+      "execution_s": 0.771655834003468,
+      "cpu_s": 0.771826874,
+      "peak_rss_kib": 19728
+    },
+    {
+      "task_id": "HumanEval/125",
+      "first_output_s": 0.18332529091276228,
+      "cleanup_s": 0.03782770805992186,
+      "total_s": 0.2519362911116332,
+      "status": "returned",
+      "execution_s": 0.001854709000326693,
+      "cpu_s": 0.002000083999999999,
+      "peak_rss_kib": 19732
+    },
+    {
+      "task_id": "HumanEval/8",
+      "first_output_s": 0.22290579113177955,
+      "cleanup_s": 0.03686833311803639,
+      "total_s": 0.31893983320333064,
+      "status": "returned",
+      "execution_s": 0.026428082986967638,
+      "cpu_s": 0.026000499999999996,
+      "peak_rss_kib": 23600
+    },
+    {
+      "task_id": "HumanEval/55",
+      "first_output_s": 0.18301070807501674,
+      "cleanup_s": 0.039778999984264374,
+      "total_s": 0.24976400006562471,
+      "status": "returned",
+      "execution_s": 0.0006222500087460503,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19728
+    },
+    {
+      "task_id": "HumanEval/45",
+      "first_output_s": 0.20548879099078476,
+      "cleanup_s": 0.07630299986340106,
+      "total_s": 0.3111624578014016,
+      "status": "returned",
+      "execution_s": 0.0004428750107763335,
+      "cpu_s": 0.0010049589999999997,
+      "peak_rss_kib": 19712
+    },
+    {
+      "task_id": "HumanEval/156",
+      "first_output_s": 0.1823975001461804,
+      "cleanup_s": 0.04171895794570446,
+      "total_s": 0.2522230420727283,
+      "status": "returned",
+      "execution_s": 0.00030766699637752026,
+      "cpu_s": 0.0009988749999999963,
+      "peak_rss_kib": 19732
+    },
+    {
+      "task_id": "HumanEval/158",
+      "first_output_s": 0.1947782919742167,
+      "cleanup_s": 0.039083875017240644,
+      "total_s": 0.2641777500975877,
+      "status": "returned",
+      "execution_s": 0.0015092079993337393,
+      "cpu_s": 0.0009988339999999901,
+      "peak_rss_kib": 19736
+    },
+    {
+      "task_id": "HumanEval/72",
+      "first_output_s": 0.18044037511572242,
+      "cleanup_s": 0.0378353341948241,
+      "total_s": 0.24437479209154844,
+      "status": "returned",
+      "execution_s": 0.00039975000254344195,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19732
+    },
+    {
+      "task_id": "HumanEval/3",
+      "first_output_s": 0.19074691692367196,
+      "cleanup_s": 0.039952958934009075,
+      "total_s": 0.2932208338752389,
+      "status": "returned",
+      "execution_s": 0.03452704100345727,
+      "cpu_s": 0.035001667,
+      "peak_rss_kib": 23864
+    },
+    {
+      "task_id": "HumanEval/6",
+      "first_output_s": 0.21494158287532628,
+      "cleanup_s": 0.03864154196344316,
+      "total_s": 0.3111929998267442,
+      "status": "runtime_error",
+      "execution_s": 0.026896166004007682,
+      "cpu_s": 0.027003374999999996,
+      "peak_rss_kib": 23484
+    },
+    {
+      "task_id": "HumanEval/106",
+      "first_output_s": 0.1956701660528779,
+      "cleanup_s": 0.036278249928727746,
+      "total_s": 0.2643125830218196,
+      "status": "returned",
+      "execution_s": 0.006149749999167398,
+      "cpu_s": 0.006006749999999991,
+      "peak_rss_kib": 19740
+    },
+    {
+      "task_id": "HumanEval/163",
+      "first_output_s": 0.18652637512423098,
+      "cleanup_s": 0.04038399993441999,
+      "total_s": 0.2559638749808073,
+      "status": "invalid_source",
+      "execution_s": 7.895799353718758e-05,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19740
+    },
+    {
+      "task_id": "HumanEval/102",
+      "first_output_s": 0.17383824987336993,
+      "cleanup_s": 0.039398291148245335,
+      "total_s": 0.24257320794276893,
+      "status": "returned",
+      "execution_s": 0.00035112501063849777,
+      "cpu_s": 0.0010052920000000048,
+      "peak_rss_kib": 19736
+    },
+    {
+      "task_id": "HumanEval/113",
+      "first_output_s": 0.1894189170561731,
+      "cleanup_s": 0.04041700018569827,
+      "total_s": 0.27090562507510185,
+      "status": "returned",
+      "execution_s": 0.009228209004504606,
+      "cpu_s": 0.008997249999999998,
+      "peak_rss_kib": 19740
+    },
+    {
+      "task_id": "HumanEval/159",
+      "first_output_s": 0.2197847079951316,
+      "cleanup_s": 0.07730825012549758,
+      "total_s": 0.3282874170690775,
+      "status": "returned",
+      "execution_s": 0.0006347919988911599,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19736
+    },
+    {
+      "task_id": "HumanEval/26",
+      "first_output_s": 0.1878434580285102,
+      "cleanup_s": 0.03872016700915992,
+      "total_s": 0.2820290420204401,
+      "status": "returned",
+      "execution_s": 0.028735999992932193,
+      "cpu_s": 0.028997334,
+      "peak_rss_kib": 23652
+    },
+    {
+      "task_id": "HumanEval/49",
+      "first_output_s": 0.18346837512217462,
+      "cleanup_s": 0.03844616701826453,
+      "total_s": 0.25178400008007884,
+      "status": "returned",
+      "execution_s": 0.0008010830060811713,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19732
+    },
+    {
+      "task_id": "HumanEval/22",
+      "first_output_s": 0.18393016699701548,
+      "cleanup_s": 0.03764433297328651,
+      "total_s": 0.28804537490941584,
+      "status": "returned",
+      "execution_s": 0.02788166700338479,
+      "cpu_s": 0.027999041000000002,
+      "peak_rss_kib": 24240
+    },
+    {
+      "task_id": "HumanEval/34",
+      "first_output_s": 0.22432120819576085,
+      "cleanup_s": 0.04622366698458791,
+      "total_s": 0.300557125126943,
+      "status": "returned",
+      "execution_s": 0.0015617919998476282,
+      "cpu_s": 0.0019941249999999994,
+      "peak_rss_kib": 19736
+    },
+    {
+      "task_id": "HumanEval/44",
+      "first_output_s": 0.1882154168561101,
+      "cleanup_s": 0.04093008302152157,
+      "total_s": 0.26015425007790327,
+      "status": "returned",
+      "execution_s": 0.0005770829884568229,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19740
+    },
+    {
+      "task_id": "HumanEval/77",
+      "first_output_s": 0.19121512491255999,
+      "cleanup_s": 0.03835383290424943,
+      "total_s": 0.2619499999564141,
+      "status": "runtime_error",
+      "execution_s": 0.00017675000708550215,
+      "cpu_s": 0.0010040419999999967,
+      "peak_rss_kib": 19732
+    },
+    {
+      "task_id": "HumanEval/112",
+      "first_output_s": 0.1908442499116063,
+      "cleanup_s": 0.03966324985958636,
+      "total_s": 0.2651879999320954,
+      "status": "returned",
+      "execution_s": 0.001464041997678578,
+      "cpu_s": 0.0019980829999999977,
+      "peak_rss_kib": 19700
+    },
+    {
+      "task_id": "HumanEval/129",
+      "first_output_s": 0.20972945797257125,
+      "cleanup_s": 0.039093707920983434,
+      "total_s": 0.2820202079601586,
+      "status": "invalid_source",
+      "execution_s": 8.516700472682714e-05,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19740
+    },
+    {
+      "task_id": "HumanEval/80",
+      "first_output_s": 0.19907579198479652,
+      "cleanup_s": 0.04179870896041393,
+      "total_s": 0.2717868338804692,
+      "status": "returned",
+      "execution_s": 0.0009387919999426231,
+      "cpu_s": 0.0009990839999999973,
+      "peak_rss_kib": 19732
+    },
+    {
+      "task_id": "HumanEval/12",
+      "first_output_s": 0.17772349994629622,
+      "cleanup_s": 0.03685645805671811,
+      "total_s": 0.28221391700208187,
+      "status": "returned",
+      "execution_s": 0.026903083009528928,
+      "cpu_s": 0.026999458000000004,
+      "peak_rss_kib": 23996
+    },
+    {
+      "task_id": "HumanEval/35",
+      "first_output_s": 0.18491208413615823,
+      "cleanup_s": 0.03540833410806954,
+      "total_s": 0.2501234591472894,
+      "status": "returned",
+      "execution_s": 0.0005886659928364679,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19728
+    },
+    {
+      "task_id": "HumanEval/132",
+      "first_output_s": 0.19068762520328164,
+      "cleanup_s": 0.0717001250013709,
+      "total_s": 0.2959567920770496,
+      "status": "returned",
+      "execution_s": 0.002237292006611824,
+      "cpu_s": 0.0019960419999999895,
+      "peak_rss_kib": 19728
+    },
+    {
+      "task_id": "HumanEval/88",
+      "first_output_s": 0.21608175011351705,
+      "cleanup_s": 0.03883595811203122,
+      "total_s": 0.2882297921460122,
+      "status": "returned",
+      "execution_s": 0.0018364999996265396,
+      "cpu_s": 0.0009998749999999973,
+      "peak_rss_kib": 19708
+    },
+    {
+      "task_id": "HumanEval/67",
+      "first_output_s": 0.1971778329461813,
+      "cleanup_s": 0.03939545899629593,
+      "total_s": 0.2645614999346435,
+      "status": "returned",
+      "execution_s": 0.00023883300309535116,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19724
+    },
+    {
+      "task_id": "HumanEval/93",
+      "first_output_s": 0.21591454092413187,
+      "cleanup_s": 0.036214041989296675,
+      "total_s": 0.2960209581069648,
+      "status": "returned",
+      "execution_s": 0.011709667000104673,
+      "cpu_s": 0.011995833000000011,
+      "peak_rss_kib": 19736
+    },
+    {
+      "task_id": "HumanEval/134",
+      "first_output_s": 0.17911854200065136,
+      "cleanup_s": 0.03623266681097448,
+      "total_s": 0.24292562482878566,
+      "status": "runtime_error",
+      "execution_s": 9.733298793435097e-05,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19740
+    },
+    {
+      "task_id": "HumanEval/83",
+      "first_output_s": 0.18194062495604157,
+      "cleanup_s": 0.039542832877486944,
+      "total_s": 2.292312915902585,
+      "status": "returned",
+      "execution_s": 2.0299510009936057,
+      "cpu_s": 2.0253420760000003,
+      "peak_rss_kib": 21604
+    },
+    {
+      "task_id": "HumanEval/53",
+      "first_output_s": 0.19497804110869765,
+      "cleanup_s": 0.038715667091310024,
+      "total_s": 0.26910937507636845,
+      "status": "returned",
+      "execution_s": 0.0002672909904504195,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19728
+    },
+    {
+      "task_id": "HumanEval/40",
+      "first_output_s": 0.19421545905061066,
+      "cleanup_s": 0.03672350011765957,
+      "total_s": 0.26212787511758506,
+      "status": "returned",
+      "execution_s": 0.0015742499963380396,
+      "cpu_s": 0.0009995419999999922,
+      "peak_rss_kib": 19720
+    },
+    {
+      "task_id": "HumanEval/153",
+      "first_output_s": 0.2303937911055982,
+      "cleanup_s": 0.0362323340959847,
+      "total_s": 0.29320800001733005,
+      "status": "returned",
+      "execution_s": 0.0010418750025564805,
+      "cpu_s": 0.0009996669999999958,
+      "peak_rss_kib": 19724
+    },
+    {
+      "task_id": "HumanEval/126",
+      "first_output_s": 0.1896348330192268,
+      "cleanup_s": 0.04117083386518061,
+      "total_s": 0.2604035420808941,
+      "status": "returned",
+      "execution_s": 0.0005024580023018643,
+      "cpu_s": 0.0010004999999999875,
+      "peak_rss_kib": 19732
+    },
+    {
+      "task_id": "HumanEval/111",
+      "first_output_s": 0.2080132500268519,
+      "cleanup_s": 0.03971145791001618,
+      "total_s": 0.2800278328359127,
+      "status": "runtime_error",
+      "execution_s": 0.002544875009334646,
+      "cpu_s": 0.0019324170000000057,
+      "peak_rss_kib": 19736
+    },
+    {
+      "task_id": "HumanEval/151",
+      "first_output_s": 0.19074658304452896,
+      "cleanup_s": 0.07667354098521173,
+      "total_s": 0.5470742080360651,
+      "status": "returned",
+      "execution_s": 0.0012620829947991297,
+      "cpu_s": 0.0020007499999999956,
+      "peak_rss_kib": 19728
+    },
+    {
+      "task_id": "HumanEval/114",
+      "first_output_s": 0.2549472078680992,
+      "cleanup_s": 0.0401551250834018,
+      "total_s": 0.32893837499432266,
+      "status": "returned",
+      "execution_s": 0.0015014590026112273,
+      "cpu_s": 0.0019954169999999993,
+      "peak_rss_kib": 19740
+    },
+    {
+      "task_id": "HumanEval/105",
+      "first_output_s": 0.21710287500172853,
+      "cleanup_s": 0.07811012491583824,
+      "total_s": 0.3300793750677258,
+      "status": "returned",
+      "execution_s": 0.003518500001518987,
+      "cpu_s": 0.003002458999999999,
+      "peak_rss_kib": 19728
+    },
+    {
+      "task_id": "HumanEval/122",
+      "first_output_s": 0.19258395908400416,
+      "cleanup_s": 0.07572629116475582,
+      "total_s": 0.30317387520335615,
+      "status": "returned",
+      "execution_s": 0.000720500000170432,
+      "cpu_s": 0.0010019579999999972,
+      "peak_rss_kib": 19728
+    },
+    {
+      "task_id": "HumanEval/99",
+      "first_output_s": 0.19373508403077722,
+      "cleanup_s": 0.039485333021730185,
+      "total_s": 0.26126991701312363,
+      "status": "returned",
+      "execution_s": 0.00039483299769926816,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19720
+    },
+    {
+      "task_id": "HumanEval/128",
+      "first_output_s": 0.2194997500628233,
+      "cleanup_s": 0.03813400003127754,
+      "total_s": 0.291069749975577,
+      "status": "returned",
+      "execution_s": 0.0010236249945592135,
+      "cpu_s": 0.0010022499999999962,
+      "peak_rss_kib": 19720
+    },
+    {
+      "task_id": "HumanEval/109",
+      "first_output_s": 0.2010496249422431,
+      "cleanup_s": 0.03750229184515774,
+      "total_s": 0.26617612480185926,
+      "status": "invalid_source",
+      "execution_s": 0.0001161660038633272,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19724
+    },
+    {
+      "task_id": "HumanEval/142",
+      "first_output_s": 0.19085245789028704,
+      "cleanup_s": 0.040155750000849366,
+      "total_s": 0.2697359579615295,
+      "status": "returned",
+      "execution_s": 0.0028640000091399997,
+      "cpu_s": 0.00251212499999999,
+      "peak_rss_kib": 19720
+    },
+    {
+      "task_id": "HumanEval/2",
+      "first_output_s": 0.18944804184138775,
+      "cleanup_s": 0.07158679189160466,
+      "total_s": 0.29207654180936515,
+      "status": "returned",
+      "execution_s": 0.00040137500036507845,
+      "cpu_s": 0.0010397909999999982,
+      "peak_rss_kib": 19736
+    },
+    {
+      "task_id": "HumanEval/92",
+      "first_output_s": 0.17917645908892155,
+      "cleanup_s": 0.03905879193916917,
+      "total_s": 0.24904079199768603,
+      "status": "returned",
+      "execution_s": 0.0005754169978899881,
+      "cpu_s": 0.0009977500000000056,
+      "peak_rss_kib": 19724
+    },
+    {
+      "task_id": "HumanEval/25",
+      "first_output_s": 0.24391474993899465,
+      "cleanup_s": 0.07647783402353525,
+      "total_s": 0.46136704203672707,
+      "status": "returned",
+      "execution_s": 0.10093979199882597,
+      "cpu_s": 0.100173667,
+      "peak_rss_kib": 23452
+    },
+    {
+      "task_id": "HumanEval/31",
+      "first_output_s": 0.18383008404634893,
+      "cleanup_s": 0.03797133290208876,
+      "total_s": 0.2557184170000255,
+      "status": "returned",
+      "execution_s": 0.0003501659957692027,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19768
+    },
+    {
+      "task_id": "HumanEval/68",
+      "first_output_s": 0.2058376248460263,
+      "cleanup_s": 0.037588374922052026,
+      "total_s": 0.27424429077655077,
+      "status": "returned",
+      "execution_s": 0.001160583007731475,
+      "cpu_s": 0.0010007499999999947,
+      "peak_rss_kib": 19732
+    },
+    {
+      "task_id": "HumanEval/24",
+      "first_output_s": 0.20561683317646384,
+      "cleanup_s": 0.03597349999472499,
+      "total_s": 0.7952249171212316,
+      "status": "returned",
+      "execution_s": 0.5260278750065481,
+      "cpu_s": 0.523535789,
+      "peak_rss_kib": 19720
+    },
+    {
+      "task_id": "HumanEval/65",
+      "first_output_s": 0.19166258396580815,
+      "cleanup_s": 0.03917208290658891,
+      "total_s": 0.26217629201710224,
+      "status": "returned",
+      "execution_s": 0.0004347909998614341,
+      "cpu_s": 0.0010002080000000024,
+      "peak_rss_kib": 19736
+    },
+    {
+      "task_id": "HumanEval/148",
+      "first_output_s": 0.19074987503699958,
+      "cleanup_s": 0.0393179168459028,
+      "total_s": 0.25792354182340205,
+      "status": "invalid_source",
+      "execution_s": 7.44159915484488e-05,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19720
+    },
+    {
+      "task_id": "HumanEval/52",
+      "first_output_s": 0.21444920916110277,
+      "cleanup_s": 0.08584750001318753,
+      "total_s": 0.36120320903137326,
+      "status": "returned",
+      "execution_s": 0.0003890839871019125,
+      "cpu_s": 0.0010000839999999983,
+      "peak_rss_kib": 19736
+    },
+    {
+      "task_id": "HumanEval/74",
+      "first_output_s": 0.18647420895285904,
+      "cleanup_s": 0.04105958389118314,
+      "total_s": 0.2582078338600695,
+      "status": "returned",
+      "execution_s": 0.0016225840081460774,
+      "cpu_s": 0.0019977500000000065,
+      "peak_rss_kib": 19736
+    },
+    {
+      "task_id": "HumanEval/63",
+      "first_output_s": 0.19740183395333588,
+      "cleanup_s": 0.036434957990422845,
+      "total_s": 0.26172062498517334,
+      "status": "returned",
+      "execution_s": 0.00021366699365898967,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19736
+    },
+    {
+      "task_id": "HumanEval/4",
+      "first_output_s": 0.19408216699957848,
+      "cleanup_s": 0.03877374995499849,
+      "total_s": 0.2993055838160217,
+      "status": "returned",
+      "execution_s": 0.02775829200982116,
+      "cpu_s": 0.02699825,
+      "peak_rss_kib": 23984
+    },
+    {
+      "task_id": "HumanEval/15",
+      "first_output_s": 0.18999724998138845,
+      "cleanup_s": 0.039205666864290833,
+      "total_s": 2.205128749832511,
+      "status": "returned",
+      "execution_s": 1.946652416998404,
+      "cpu_s": 1.9325764939999999,
+      "peak_rss_kib": 80012
+    },
+    {
+      "task_id": "HumanEval/64",
+      "first_output_s": 0.19276204193010926,
+      "cleanup_s": 0.06979041709564626,
+      "total_s": 0.30309962504543364,
+      "status": "returned",
+      "execution_s": 0.0035457500052871183,
+      "cpu_s": 0.002996957999999994,
+      "peak_rss_kib": 19708
+    },
+    {
+      "task_id": "HumanEval/147",
+      "first_output_s": 0.23066254099830985,
+      "cleanup_s": 0.03898870781995356,
+      "total_s": 1.3438994579482824,
+      "status": "returned",
+      "execution_s": 1.0431820009980584,
+      "cpu_s": 1.036743288,
+      "peak_rss_kib": 19740
+    },
+    {
+      "task_id": "HumanEval/115",
+      "first_output_s": 0.20174829196184874,
+      "cleanup_s": 0.0374293748755008,
+      "total_s": 0.2761322499718517,
+      "status": "returned",
+      "execution_s": 0.0007797079888405278,
+      "cpu_s": 0.001000917000000004,
+      "peak_rss_kib": 19716
+    },
+    {
+      "task_id": "HumanEval/76",
+      "first_output_s": 0.22848695795983076,
+      "cleanup_s": 0.07402479206211865,
+      "total_s": 0.3350635829847306,
+      "status": "runtime_error",
+      "execution_s": 0.0002721250057220459,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19716
+    },
+    {
+      "task_id": "HumanEval/0",
+      "first_output_s": 0.20894249994307756,
+      "cleanup_s": 0.04286204092204571,
+      "total_s": 0.32200083299539983,
+      "status": "returned",
+      "execution_s": 0.03480591700645164,
+      "cpu_s": 0.030352878,
+      "peak_rss_kib": 23868
+    },
+    {
+      "task_id": "HumanEval/32",
+      "first_output_s": 0.19133124989457428,
+      "cleanup_s": 0.06961704115383327,
+      "total_s": 0.29162616608664393,
+      "status": "runtime_error",
+      "execution_s": 0.0005039999959990382,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19728
+    },
+    {
+      "task_id": "HumanEval/101",
+      "first_output_s": 0.2874615420587361,
+      "cleanup_s": 0.0693647910375148,
+      "total_s": 0.3971233752090484,
+      "status": "returned",
+      "execution_s": 0.0005599169962806627,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19736
+    },
+    {
+      "task_id": "HumanEval/97",
+      "first_output_s": 0.31289379205554724,
+      "cleanup_s": 0.03659729193896055,
+      "total_s": 0.38464070903137326,
+      "status": "returned",
+      "execution_s": 0.0003242920065531507,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19720
+    },
+    {
+      "task_id": "HumanEval/21",
+      "first_output_s": 0.2281826250255108,
+      "cleanup_s": 0.036312832962721586,
+      "total_s": 0.34316804097034037,
+      "status": "returned",
+      "execution_s": 0.042823832991416566,
+      "cpu_s": 0.042982249999999986,
+      "peak_rss_kib": 23976
+    },
+    {
+      "task_id": "HumanEval/51",
+      "first_output_s": 0.21514779212884605,
+      "cleanup_s": 0.07524533406831324,
+      "total_s": 0.318914792034775,
+      "status": "returned",
+      "execution_s": 0.0014995420060586184,
+      "cpu_s": 0.0019999159999999905,
+      "peak_rss_kib": 19732
+    },
+    {
+      "task_id": "HumanEval/98",
+      "first_output_s": 0.2009217080194503,
+      "cleanup_s": 0.040354416938498616,
+      "total_s": 0.2826242079026997,
+      "status": "returned",
+      "execution_s": 0.002265874994918704,
+      "cpu_s": 0.0020007090000000033,
+      "peak_rss_kib": 19740
+    },
+    {
+      "task_id": "HumanEval/16",
+      "first_output_s": 0.18747662496753037,
+      "cleanup_s": 0.0389660419896245,
+      "total_s": 0.25731895794160664,
+      "status": "returned",
+      "execution_s": 0.0010635420039761811,
+      "cpu_s": 0.0009969999999999979,
+      "peak_rss_kib": 19732
+    },
+    {
+      "task_id": "HumanEval/161",
+      "first_output_s": 0.18939104117453098,
+      "cleanup_s": 0.03802504111081362,
+      "total_s": 0.25858816620893776,
+      "status": "returned",
+      "execution_s": 0.00268508298904635,
+      "cpu_s": 0.002997791999999999,
+      "peak_rss_kib": 19736
+    },
+    {
+      "task_id": "HumanEval/57",
+      "first_output_s": 0.20621012500487268,
+      "cleanup_s": 0.03732645814307034,
+      "total_s": 0.27194662508554757,
+      "status": "returned",
+      "execution_s": 0.0008804169920040295,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19728
+    },
+    {
+      "task_id": "HumanEval/95",
+      "first_output_s": 0.18651787494309247,
+      "cleanup_s": 0.03585966699756682,
+      "total_s": 0.25091391685418785,
+      "status": "returned",
+      "execution_s": 0.0004657920071622357,
+      "cpu_s": 0.0,
+      "peak_rss_kib": 19724
+    },
+    {
+      "task_id": "HumanEval/9",
+      "first_output_s": 0.1890800839755684,
+      "cleanup_s": 0.03774770814925432,
+      "total_s": 0.2933627921156585,
+      "status": "returned",
+      "execution_s": 0.04005633300403133,
+      "cpu_s": 0.03693970799999999,
+      "peak_rss_kib": 23732
+    },
+    {
+      "task_id": "HumanEval/107",
+      "first_output_s": 0.16988774994388223,
+      "cleanup_s": 0.0372556671500206,
+      "total_s": 0.2444939580745995,
+      "status": "returned",
+      "execution_s": 0.010296916007064283,
+      "cpu_s": 0.009995041999999996,
+      "peak_rss_kib": 19736
+    },
+    {
+      "task_id": "HumanEval/69",
+      "first_output_s": 0.19302620901726186,
+      "cleanup_s": 0.04036591714248061,
+      "total_s": 0.29790954221971333,
+      "status": "returned",
+      "execution_s": 0.0021076669945614412,
+      "cpu_s": 0.0019999160000000044,
+      "peak_rss_kib": 19728
+    }
+  ]
+}

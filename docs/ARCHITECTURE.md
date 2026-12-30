@@ -152,3 +152,7 @@ Replaying the 100 saved manual development traces with their recorded generation
 Restrict mutations to four canonical workflows. Toggle the planning stage or the revision branch as a unit. Arbitrary edge rewrites risk invalid transitions or unreachable nodes and complicate interpretation. The trade-off is that custom graphs outside this family require their own mutation rules. The existing configuration search and its frozen scores are unchanged.
 
 In the [ten-task pilot](GRAPHS.md#results), each family had two evaluations and the same per-task output cap. The best linear workflow solved seven tasks and the best planned workflow solved four. Planning spent additional input tokens and calls. There is no evidence here to justify expanding the main search space. The sample is small and was already used for development.
+
+## Sequential profiling — 2026-12-30
+
+The [benchmark](PROFILING.md) adds opt-in telemetry to the same sandbox command used by grading. Ordinary runs keep their original output protocol. Host wall clocks measure readiness, removal and lifecycle time. Worker process counters estimate CPU and peak resident memory without an external sampling dependency. These diagnostics are untrusted and never determine grades. The combined startup and removal share warrants a bounded concurrency experiment. Native code remains deferred because this measurement does not isolate Python overhead.

@@ -26,9 +26,13 @@ def encode(value):
     return value
 
 
-def main():
+def main(metrics=None):
     source, name, inputs = json.load(sys.stdin)
     scope = {"__name__": "submission"}
+    if metrics is not None:
+        from time import perf_counter, process_time
+
+        start, cpu = perf_counter(), process_time()
     try:
         with (
             open(os.devnull, "w") as sink,
@@ -38,16 +42,33 @@ def main():
             exec(source, scope)  # noqa: S102 - only inside the disposable container
             if not callable(scope.get(name)):
                 return '"invalid_source"'
-            return json.dumps(
-                [encode(scope[name](*args)) for args in inputs], allow_nan=False
-            )
+            values = [encode(scope[name](*args)) for args in inputs]
     except SyntaxError:
         return '"invalid_source"'
     except Exception:  # noqa: BLE001 - candidate errors never cross the boundary
+        return '"runtime_error"'
+    finally:
+        if metrics is not None:
+            metrics.update(
+                execution_s=perf_counter() - start, cpu_s=process_time() - cpu
+            )
+    try:
+        return json.dumps(values, allow_nan=False)
+    except ValueError, TypeError, RecursionError, OverflowError:
         return '"runtime_error"'
 
 
 if __name__ == "__main__":
     if not os.path.exists("/.dockerenv") or os.getuid() != 65534:
         raise SystemExit("Requires the sandbox")
-    print(main())
+    if sys.argv[1:] == ["--profile"]:
+        import resource
+
+        print("ready", flush=True)
+        metrics = {}
+        result = main(metrics)
+        metrics["peak_rss_kib"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        print(json.dumps(metrics))
+        print(result)
+    else:
+        print(main())

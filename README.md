@@ -81,6 +81,10 @@ The [hillclimber](src/itera/search.py) explored four of 12 configurations using 
 
 The [graph runner](docs/GRAPHS.md) supports planning, generation, public checks and revision under shared token and transition limits. Its retry workflow matched all 100 saved manual traces in offline replay. Two reversible edits toggle planning and revision. In a [ten-task pilot](docs/GRAPHS.md#results), the best plan-first policy solved four problems and the best linear policy solved seven.
 
+## Sandbox performance
+
+A [sequential profile](docs/PROFILING.md) of 100 saved submissions on an M1 Pro measured 2.48 attempts per second. Launch through worker readiness and container removal accounted for 61.2% of container wall time. This benchmark isolates submission execution from inference and reference grading.
+
 ## What comes next
 
 After validation, the final experiment will compare direct generation, a hand-written harness and the selected strategy on held-out tasks. Search costs will be reported separately from the cost of running each strategy.
