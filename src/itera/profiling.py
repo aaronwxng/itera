@@ -1,14 +1,15 @@
-"""Sequential sandbox profiling. Worker observations never affect grades."""
+"""Sandbox profiling. Worker observations never affect grades."""
 
 import json
 from dataclasses import asdict
+from hashlib import sha256
 from math import ceil, isfinite
 
 from itera.grading import WORKER
 from itera.sandbox import RunTiming, run
 
 
-def measure(payload: bytes):
+def measure(payload: bytes, *, fingerprint: bool = False):
     timing = RunTiming()
     status, data = run(WORKER, payload, timing=timing)
     row = asdict(timing)
@@ -36,6 +37,8 @@ def measure(payload: bytes):
         ):
             raise ValueError
         response = json.loads(answers)
+        if fingerprint:
+            row["digest"] = sha256(answers).digest()
         if type(response) is list:
             status = "returned"
         elif response in ("invalid_source", "runtime_error"):

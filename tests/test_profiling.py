@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from runpy import run_path
 
 import pytest
 
@@ -68,3 +69,39 @@ def test_saved_profile_replays():
             "cpu_s",
             "peak_rss_kib",
         }
+
+
+def test_response_comparison_is_opt_in_and_excludes_telemetry(monkeypatch):
+    def fake(worker, payload, *, timing):
+        timing.total_s = 1
+        return (
+            "ok",
+            b'ready\n{"execution_s":0.5,"cpu_s":0.3,"peak_rss_kib":1}\n' + payload,
+        )
+
+    monkeypatch.setattr(profiling, "run", fake)
+    assert "digest" not in profiling.measure(b"[1]")
+    a = profiling.measure(b"[1]", fingerprint=True)
+    b = profiling.measure(b"[2]", fingerprint=True)
+    assert a["status"] == b["status"] == "returned"
+    assert a["digest"] != b["digest"]
+
+
+def test_scaling_comparison_rejects_missing_or_divergent_runs(tmp_path):
+    root = Path(__file__).parents[1] / "benchmarks"
+    compare = run_path(str(root / "scaling_report.py"))["compare"]
+    path = root / "scaling-m1.jsonl"
+    results = compare(path)
+    assert results[1]["speedup"] == 1
+    assert results[2]["speedup"] == results[1]["seconds"] / results[2]["seconds"]
+    header, *runs = path.read_text().splitlines()
+    first = json.loads(runs[0])
+    assert all("digest" not in row for run in runs for row in json.loads(run)["rows"])
+    invalid = tmp_path / "invalid.jsonl"
+    invalid.write_text("\n".join([header, *runs[:-1]]))
+    with pytest.raises(ValueError, match="complete balanced"):
+        compare(invalid)
+    first["mismatches"] = ["HumanEval/120"]
+    invalid.write_text("\n".join([header, json.dumps(first), *runs[1:]]))
+    with pytest.raises(ValueError, match="outcomes differ"):
+        compare(invalid)

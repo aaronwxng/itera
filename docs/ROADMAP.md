@@ -2,7 +2,7 @@
 
 Can automated search improve an agent's ability to solve unseen coding problems and use computation efficiently while its model weights stay fixed?
 
-**Milestones 0–4 are complete.** The [manual agent](AGENT.md) and direct generation with identical extraction solved the same 65/100 development tasks. Fifteen revisions added cost without increasing correctness. [Hillclimbing and exhaustive search](SEARCH.md#exhaustive-comparison) both selected direct generation on the development split. Milestone 5 includes a reusable Python interface and bounded execution graphs. The [sequential sandbox baseline](PROFILING.md) is complete. The original held-out evaluation remains pending.
+**Milestones 0–4 are complete.** The [manual agent](AGENT.md) and direct generation with identical extraction solved the same 65/100 development tasks. Fifteen revisions added cost without increasing correctness. [Hillclimbing and exhaustive search](SEARCH.md#exhaustive-comparison) both selected direct generation on the development split. Milestone 5 includes a reusable Python interface and bounded execution graphs. The [concurrency benchmark and native-code assessment](SCALING.md) are complete. The original held-out evaluation remains pending.
 
 The planning horizon is three to four months alongside a full-time internship. Aim for an end-to-end experiment by roughly week 10. Protect time for final evaluation by deferring advanced work if needed.
 
@@ -62,8 +62,9 @@ See the [collaboration guidelines](../AGENTS.md) and [architecture proposal](ARC
 ## 6 — Infrastructure and scaling
 
 - [x] **6.1** Measure sequential container startup, execution, removal, CPU, memory, throughput and latency percentiles on saved development submissions.
-- [ ] **6.2** Compare bounded concurrency against the same sequential workload. Verify outcomes, cleanup and resource use before adopting it.
-- [ ] Investigate native code or caching only where profiling justifies it. Test checkpoint recovery and verify that resumed runs preserve task outcomes and accounting.
+- [x] **6.2** Compare bounded concurrency against the same sequential workload. Verify outcomes, cleanup and resource use.
+- [x] **6.3** Profile host CPU demand and decide whether to introduce C++. Deferred after measuring low parent CPU use.
+- [ ] **6.4** Evaluate experiment persistence and checkpoint recovery. Verify that resumed runs preserve task outcomes and accounting.
 
 Distributed execution, fine-tuning and advanced inference optimization are stretch goals. Fine-tuning would require a separate experiment from the fixed-weight comparison.
 

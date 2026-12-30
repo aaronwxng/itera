@@ -160,3 +160,17 @@ def test_exhaustive_trace_has_no_submission_or_feedback():
         for turn in row["turns"]:
             assert "text" not in turn["generation"]
             assert "feedback" not in turn["check"]
+
+
+def test_parallel_grades_match_sequential_in_order():
+    settings, *rows = map(
+        json.loads, (BENCHMARKS / "parallel-4.jsonl").read_text().splitlines()
+    )
+    assert settings["workers"] == 4
+    assert settings["extraction"] == "diagnostic_single_fence"
+    for actual, expected in zip(
+        rows, read_report("fence-diagnostic.jsonl"), strict=True
+    ):
+        assert actual.pop("grading_s") > 0
+        expected.pop("grading_s")
+        assert actual == expected

@@ -156,3 +156,9 @@ In the [ten-task pilot](GRAPHS.md#results), each family had two evaluations and 
 ## Sequential profiling — 2026-12-30
 
 The [benchmark](PROFILING.md) adds opt-in telemetry to the same sandbox command used by grading. Ordinary runs keep their original output protocol. Host wall clocks measure readiness, removal and lifecycle time. Worker process counters estimate CPU and peak resident memory without an external sampling dependency. These diagnostics are untrusted and never determine grades. The combined startup and removal share warrants a bounded concurrency experiment. Native code remains deferred because this measurement does not isolate Python overhead.
+
+## Bounded concurrency and native-code assessment — 2026-12-30
+
+The direct grader accepts one to four workers. Threads overlap independent Docker waits and preserve input order without separate Python processes. Sequential operation remains the default because parallel execution increased per-container tail latency. The bounded queue limits active containers but the ordered parallel result list still uses linear memory. Infrastructure failures invalidate the batch and running callbacks finish cleanup before control returns.
+
+The [scaling study](SCALING.md) found matching outcomes and higher submission throughput. Parent CPU averaged 3.29% of one core at four workers. Defer a C++ port until host computation becomes a measured constraint. This decision concerns the scheduler, not inference, worker code or Docker internals.

@@ -85,6 +85,8 @@ The [graph runner](docs/GRAPHS.md) supports planning, generation, public checks 
 
 A [sequential profile](docs/PROFILING.md) of 100 saved submissions on an M1 Pro measured 2.48 attempts per second. Launch through worker readiness and container removal accounted for 61.2% of container wall time. This benchmark isolates submission execution from inference and reference grading.
 
+With [four bounded workers](docs/SCALING.md), submission throughput rose from 2.47 to 6.52 attempts/s across two passes per setting on the same laptop. Mean per-run p95 latency increased from 0.75 to 1.14 seconds. The direct grader accepts `--workers 4` and defaults to sequential execution.
+
 ## What comes next
 
 After validation, the final experiment will compare direct generation, a hand-written harness and the selected strategy on held-out tasks. Search costs will be reported separately from the cost of running each strategy.
