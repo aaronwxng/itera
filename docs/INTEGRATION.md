@@ -75,3 +75,22 @@ The file defines `agent(value, settings)` and optionally `evaluator(prediction, 
 - Add `--db runs.sqlite3 --run-id demo --revision v1` for recovery. The CLI adds a digest of the adapter file to the revision. Version other dependencies yourself.
 
 The CLI executes the file with your privileges, including its top-level code. Only use adapters you trust. Keep credentials out of configurations and logs. The output includes configuration values and scores.
+
+## Synthetic experiments
+
+The [runner](../benchmarks/integrations.py) scans four configurations on six development cases per task. It then scores the first configuration and development winner separately on six different inputs each, using singleton grids. Each task costs 24 search calls and 12 evaluation calls. The [report](../benchmarks/integrations.json) records every development score, settings, fixture hashes and model revision.
+
+| Task | Starting settings | Selected settings | Development | Separate evaluation |
+| --- | --- | --- | --- | --- |
+| Ticket routing | Threshold 0.5, ignore flags | Threshold 0.7, review flagged tickets | 3/6 → 6/6 | 4/6 → 5/6 |
+| Directory questions | One document, literal query | Two documents, expand synonyms | 3/6 → 5/6 | 2/6 → 6/6 |
+
+The router consumes simulated classifier outputs. At 0.7 it escalates a valid account ticket with confidence 0.69. The directory uses word overlap and pinned Qwen generation capped at 12 tokens. Two documents without expansion reduced development accuracy to 2/6. We score the building name ignoring case, surrounding whitespace and trailing periods.
+
+These are small, hand-authored integration checks. The questions reuse the same six facts and the alias table encodes domain knowledge. A single answer changes accuracy by nearly 17 percentage points. Neither experiment establishes production gains or uses the coding holdout.
+
+Reproduce both on Apple silicon with the model cached after the README inference quickstart.
+
+```bash
+HF_HUB_OFFLINE=1 uv run --locked --extra mlx python benchmarks/integrations.py
+```

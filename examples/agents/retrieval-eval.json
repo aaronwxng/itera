@@ -1,0 +1,8 @@
+[
+  {"input": "Where is the printer?", "expected": "Cedar"},
+  {"input": "Where is parking?", "expected": "Maple"},
+  {"input": "Where do I send parcels?", "expected": "Willow"},
+  {"input": "Where is catering?", "expected": "Aspen"},
+  {"input": "Who handles wages?", "expected": "Birch"},
+  {"input": "Where is training?", "expected": "Pine"}
+]

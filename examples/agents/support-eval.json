@@ -1,0 +1,8 @@
+[
+  {"input": {"queue": "account", "confidence": 0.69, "flagged": false}, "expected": "account"},
+  {"input": {"queue": "billing", "confidence": 0.91, "flagged": true}, "expected": "human"},
+  {"input": {"queue": "account", "confidence": 0.81, "flagged": false}, "expected": "account"},
+  {"input": {"queue": "billing", "confidence": 0.43, "flagged": false}, "expected": "human"},
+  {"input": {"queue": "account", "confidence": 0.61, "flagged": false}, "expected": "human"},
+  {"input": {"queue": "billing", "confidence": 0.97, "flagged": false}, "expected": "billing"}
+]

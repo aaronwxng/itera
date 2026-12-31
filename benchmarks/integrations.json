@@ -1,0 +1,214 @@
+{
+  "model": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+  "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+  "support": {
+    "sha256": {
+      "support-dev.json": "3d478d32ca82b530ad98669a785df2e217ba91b84287b8068da4c7e9bd9a5bfa",
+      "support-eval.json": "c51a88bf0916f0998c7a599bac185abcabad44f15e171584552389074bdb183f",
+      "support-grid.json": "7c0814635888095a9b01041a9ac8eba2c164af0a18f2db058e3d2b5c42b801cd",
+      "support.py": "c9bd55dd016a95115dc6cd04016f2f4a43917faa55e3115a39803312581b4c94"
+    },
+    "development": {
+      "strategy": "scan",
+      "budget": 4,
+      "examples": 6,
+      "best_config": {
+        "threshold": 0.7,
+        "review_flags": true
+      },
+      "best_score": 1.0,
+      "stop": "exhausted",
+      "evaluations": [
+        {
+          "config": {
+            "threshold": 0.5,
+            "review_flags": false
+          },
+          "score": 0.5
+        },
+        {
+          "config": {
+            "threshold": 0.5,
+            "review_flags": true
+          },
+          "score": 0.8333333333333334
+        },
+        {
+          "config": {
+            "threshold": 0.7,
+            "review_flags": false
+          },
+          "score": 0.8333333333333334
+        },
+        {
+          "config": {
+            "threshold": 0.7,
+            "review_flags": true
+          },
+          "score": 1.0
+        }
+      ],
+      "decisions": [
+        {
+          "from": {
+            "threshold": 0.5,
+            "review_flags": false
+          },
+          "to": {
+            "threshold": 0.5,
+            "review_flags": true
+          },
+          "accepted": true,
+          "reason": "mean_score"
+        },
+        {
+          "from": {
+            "threshold": 0.5,
+            "review_flags": true
+          },
+          "to": {
+            "threshold": 0.7,
+            "review_flags": false
+          },
+          "accepted": false,
+          "reason": "tie"
+        },
+        {
+          "from": {
+            "threshold": 0.5,
+            "review_flags": true
+          },
+          "to": {
+            "threshold": 0.7,
+            "review_flags": true
+          },
+          "accepted": true,
+          "reason": "mean_score"
+        }
+      ]
+    },
+    "evaluation": {
+      "initial": {
+        "config": {
+          "threshold": 0.5,
+          "review_flags": false
+        },
+        "examples": 6,
+        "score": 0.6666666666666666
+      },
+      "selected": {
+        "config": {
+          "threshold": 0.7,
+          "review_flags": true
+        },
+        "examples": 6,
+        "score": 0.8333333333333334
+      }
+    }
+  },
+  "retrieval": {
+    "sha256": {
+      "retrieval-dev.json": "862331c5a3cc443868d4de013fe85e76c1e4ea3f4b1b65bb427245af82b9304a",
+      "retrieval-eval.json": "fa70e87998252ae143293f3220e10e76e609c875a7441c14052f5626334d0390",
+      "retrieval-grid.json": "23864edfeddcc32e7d6f88d3719473ee03e1ac6e4a461445a208e587389aa7d7",
+      "retrieval.py": "acdaf987ea6c23cc0a718f5bbc7157dfb4f59519b0a01a3756dbb52452583976"
+    },
+    "development": {
+      "strategy": "scan",
+      "budget": 4,
+      "examples": 6,
+      "best_config": {
+        "documents": 2,
+        "expand": true
+      },
+      "best_score": 0.8333333333333334,
+      "stop": "exhausted",
+      "evaluations": [
+        {
+          "config": {
+            "documents": 1,
+            "expand": false
+          },
+          "score": 0.5
+        },
+        {
+          "config": {
+            "documents": 1,
+            "expand": true
+          },
+          "score": 0.5
+        },
+        {
+          "config": {
+            "documents": 2,
+            "expand": false
+          },
+          "score": 0.3333333333333333
+        },
+        {
+          "config": {
+            "documents": 2,
+            "expand": true
+          },
+          "score": 0.8333333333333334
+        }
+      ],
+      "decisions": [
+        {
+          "from": {
+            "documents": 1,
+            "expand": false
+          },
+          "to": {
+            "documents": 1,
+            "expand": true
+          },
+          "accepted": false,
+          "reason": "tie"
+        },
+        {
+          "from": {
+            "documents": 1,
+            "expand": false
+          },
+          "to": {
+            "documents": 2,
+            "expand": false
+          },
+          "accepted": false,
+          "reason": "mean_score"
+        },
+        {
+          "from": {
+            "documents": 1,
+            "expand": false
+          },
+          "to": {
+            "documents": 2,
+            "expand": true
+          },
+          "accepted": true,
+          "reason": "mean_score"
+        }
+      ]
+    },
+    "evaluation": {
+      "initial": {
+        "config": {
+          "documents": 1,
+          "expand": false
+        },
+        "examples": 6,
+        "score": 0.3333333333333333
+      },
+      "selected": {
+        "config": {
+          "documents": 2,
+          "expand": true
+        },
+        "examples": 6,
+        "score": 1.0
+      }
+    }
+  }
+}

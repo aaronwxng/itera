@@ -174,3 +174,7 @@ A named grid expands an ordered Cartesian product into immutable settings. This 
 ## Adapter and command line — 2026-12-31
 
 A trusted Python file supplies a plain agent function and optional evaluator. The CLI maps JSON input into the same optimizer used by the Python API. The factory adapter constructs an independent client per example to limit state leakage. Direct function adapters can share expensive resources. No framework SDK or network service is required.
+
+### Non-coding integration checks (6.7)
+
+The [integration runner](../benchmarks/integrations.py) uses the public CLI for a deterministic router and a retrieval agent sharing the local MLX backend. Separate processes reload the model but prevent search state from carrying into evaluation. Each evaluation receives one fixed configuration. Model answers are compared as text. The trusted Python adapters run on the host. See [results and limitations](INTEGRATION.md#synthetic-experiments).

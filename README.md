@@ -4,7 +4,9 @@
 
 An agent’s *harness* decides when to call the model, what feedback to keep and when to retry. Itera investigates whether a search algorithm can make those decisions more effectively than a hand-written strategy while keeping model weights and token budgets fixed.
 
-**Working today** · A configurable Python agent runs locally on Apple silicon, checks generated code in disposable Docker containers and revises failed submissions within a token budget. A separate grader scores the final answer. The first experiment uses Python programming problems because executable tests give each strategy the same scoring rule.
+**Bring your own agent** · Give Itera a trusted Python callable, labeled examples, a scoring function and settings to explore. The [Python API and CLI](docs/INTEGRATION.md) support finite grids, hillclimbing and SQLite resume. Two [small synthetic experiments](docs/INTEGRATION.md#synthetic-experiments) demonstrate ticket routing and retrieval with a local language model.
+
+**Coding benchmark** · A configurable Python agent runs locally on Apple silicon, checks generated code in disposable Docker containers and revises failed submissions within a token budget. A separate grader scores the final answer. The first experiment uses Python programming problems because executable tests give each strategy the same scoring rule.
 
 [Results](#manual-agent) · [Architecture](#architecture) · [Quickstart](#quickstart) · [Roadmap](docs/ROADMAP.md)
 
@@ -101,6 +103,13 @@ cd itera
 uv python install
 uv sync --locked
 uv run --locked pytest
+```
+
+Try a four-configuration search without a model. Agent files run with your local permissions.
+
+```bash
+uv run --locked itera optimize --agent examples/agents/support.py \
+  --benchmark examples/agents/support-dev.json --space examples/agents/support-grid.json --budget 4
 ```
 
 On Apple silicon, try one local inference benchmark. The first run downloads roughly 870 MB of model files. The script prints the generated text without executing it.
