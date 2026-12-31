@@ -58,3 +58,20 @@ Pass `checkpoint=itera.Checkpoint(Path("runs.sqlite3"), "routing", "v1")` to `op
 Supply a mapping such as `search_space={"threshold": [0.4, 0.6], "retry": [False, True]}`. The agent receives an immutable mapping and can use `config["threshold"]`. Convert a winner to a plain dictionary with `dict(result.best_config)`. Each axis takes a nonempty list or tuple of distinct finite JSON scalars. Use labels for tools and resolve them inside your trusted adapter.
 
 For hillclimbing, construct `grid = itera.Grid(choices)`, then pass `search_space=grid, neighbors=grid.neighbors`. Each move changes one parameter. The last axis varies fastest in ordered scans. Candidate count multiplies across axes. The optimizer materializes the whole grid even with a smaller evaluation budget, so keep grids small. Existing lists of hashable configurations still work.
+
+## Command line
+
+After `uv sync --locked`, run a trusted local Python file with the installed command.
+
+```bash
+uv run --locked itera optimize --agent agent.py --benchmark cases.json --space grid.json --budget 4
+```
+
+The file defines `agent(value, settings)` and optionally `evaluator(prediction, expected)`. Exact equality is the default. For a client class, use `agent = itera.adapt(Client, method="invoke")`. This constructs a fresh client with the configuration as keyword arguments for each case. For expensive models, load the shared model once and wrap it in a function. Install imported packages in the active environment. Keep stdout clear for the JSON report.
+
+- `cases.json` contains an array such as `[{"input": 2, "expected": 4}]`.
+- `grid.json` contains an object such as `{"factor": [1, 2]}`. A matching adapter could define `def agent(value, settings): return value * settings["factor"]`.
+- Use `--strategy hillclimb` to explore neighbors or the default `scan` for declaration order.
+- Add `--db runs.sqlite3 --run-id demo --revision v1` for recovery. The CLI adds a digest of the adapter file to the revision. Version other dependencies yourself.
+
+The CLI executes the file with your privileges, including its top-level code. Only use adapters you trust. Keep credentials out of configurations and logs. The output includes configuration values and scores.

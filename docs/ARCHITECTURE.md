@@ -170,3 +170,7 @@ The custom optimizer accepts an optional single-writer checkpoint. Commit a fini
 ## Named grids — 2026-12-31
 
 A named grid expands an ordered Cartesian product into immutable settings. This keeps deterministic replay and permits one-axis mutations without a third-party tuning library. The current search validates and materializes all configurations up front. For large or constrained spaces, supply an explicit shortlist. Parameter order and values are part of checkpoint identity.
+
+## Adapter and command line — 2026-12-31
+
+A trusted Python file supplies a plain agent function and optional evaluator. The CLI maps JSON input into the same optimizer used by the Python API. The factory adapter constructs an independent client per example to limit state leakage. Direct function adapters can share expensive resources. No framework SDK or network service is required.

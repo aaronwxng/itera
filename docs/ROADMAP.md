@@ -66,7 +66,7 @@ See the [collaboration guidelines](../AGENTS.md) and [architecture proposal](ARC
 - [x] **6.3** Profile host CPU demand and decide whether to introduce C++. Deferred after measuring low parent CPU use.
 - [x] **6.4** Persist per-example rewards in SQLite and verify interrupted search recovery.
 - [x] **6.5** Generalize search spaces to named parameter grids.
-- [ ] **6.6** Add a trusted Python agent adapter and optimization CLI.
+- [x] **6.6** Add a trusted Python agent adapter and optimization CLI.
 - [ ] **6.7** Evaluate integrations outside the coding runtime and report gains and failures.
 
 Distributed execution, fine-tuning and advanced inference optimization are stretch goals. Fine-tuning would require a separate experiment from the fixed-weight comparison.
