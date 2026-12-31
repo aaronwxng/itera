@@ -64,7 +64,10 @@ See the [collaboration guidelines](../AGENTS.md) and [architecture proposal](ARC
 - [x] **6.1** Measure sequential container startup, execution, removal, CPU, memory, throughput and latency percentiles on saved development submissions.
 - [x] **6.2** Compare bounded concurrency against the same sequential workload. Verify outcomes, cleanup and resource use.
 - [x] **6.3** Profile host CPU demand and decide whether to introduce C++. Deferred after measuring low parent CPU use.
-- [ ] **6.4** Evaluate experiment persistence and checkpoint recovery. Verify that resumed runs preserve task outcomes and accounting.
+- [x] **6.4** Persist per-example rewards in SQLite and verify interrupted search recovery.
+- [ ] **6.5** Generalize search spaces to named parameter grids.
+- [ ] **6.6** Add a trusted Python agent adapter and optimization CLI.
+- [ ] **6.7** Evaluate integrations outside the coding runtime and report gains and failures.
 
 Distributed execution, fine-tuning and advanced inference optimization are stretch goals. Fine-tuning would require a separate experiment from the fixed-weight comparison.
 

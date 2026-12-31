@@ -48,3 +48,7 @@ def nearby(c):
 Search restarts on the first strict improvement and reuses scores within the run. A local optimum may miss better configurations elsewhere. Use a stable evaluation protocol for noisy agents.
 
 **Trust boundary.** Callbacks run locally with your own permissions. Use trusted code and mock external side effects. The HumanEval+ sandbox applies only to the dedicated coding runner. Never execute generated programs directly in a callback. Itera cannot automatically discover an external agent's settings, supply a grading rule or guarantee improvement.
+
+## Resume an interrupted experiment
+
+Pass `checkpoint=itera.Checkpoint(Path("runs.sqlite3"), "routing", "v1")` to `optimize` after importing `Path` from `pathlib`. Repeat the same call to resume. Use one writer and stable, read-only JSON values or tuples. Change the revision and use a new run ID whenever model, agent, evaluator or neighborhood behavior changes. Completed examples reuse their scores. In-flight calls may run again, so mock irreversible effects. Inspect `runs` for the winner index and stop reason and `rewards` for per-candidate example scores. The coding benchmark scripts keep their original trace format.

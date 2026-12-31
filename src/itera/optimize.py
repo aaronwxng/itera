@@ -6,6 +6,7 @@ from math import isfinite
 from statistics import fmean
 
 from itera._search import SearchResult, search
+from itera.checkpoint import Checkpoint, session
 
 
 @dataclass(frozen=True)
@@ -25,6 +26,7 @@ def optimize[C: Hashable, I, E, O](
     evaluator: Callable[[O, E], float],
     search_space: Iterable[C],
     budget: int,
+    checkpoint: Checkpoint | None = None,
     neighbors: Callable[[C], Iterable[C]] | None = None,
 ) -> SearchResult[C, float]:
     """Maximize mean reward over a fixed benchmark. First configuration is the seed.
@@ -39,12 +41,24 @@ def optimize[C: Hashable, I, E, O](
 
     def evaluate(config: C) -> float:
         rewards = []
-        for case in cases:
+        for index, case in enumerate(cases):
+            if store is not None:
+                cached = store.get(config, index)
+                if cached is not None:
+                    rewards.append(cached)
+                    continue
             output = agent(case.input, config)
             reward = evaluator(output, case.expected)
             if not isinstance(reward, (int, float)) or not isfinite(reward):
                 raise ValueError("Evaluator must return a finite numeric reward")
+            if store is not None:
+                store.put(config, index, reward)
             rewards.append(reward)
         return fmean(rewards)
 
-    return search(tuple(search_space), evaluate, _compare, budget, neighbors)
+    configs = tuple(search_space)
+    with session(checkpoint, cases, configs, budget, neighbors is not None) as store:
+        result = search(configs, evaluate, _compare, budget, neighbors)
+        if store is not None:
+            store.finish(result)
+        return result
