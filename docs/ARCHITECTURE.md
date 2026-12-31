@@ -166,3 +166,7 @@ The [scaling study](SCALING.md) found matching outcomes and higher submission th
 ## SQLite checkpoints — 2026-12-31
 
 The custom optimizer accepts an optional single-writer checkpoint. Commit a finite reward after each example. On resume, deterministic search replays cached examples in order, so the same configurations count against the original budget. This trades a transaction per example for fine-grained recovery. A failed or interrupted call before commit can repeat. Callbacks must be deterministic and safe to retry. The run identity includes ordered cases, configurations, strategy type, budget and a caller-supplied revision for agent, model, evaluator and neighbor behavior. SQLite stores a fingerprint and rewards, plus run metadata and final winner index. It does not store raw examples or credentials. Keep the database private.
+
+## Named grids — 2026-12-31
+
+A named grid expands an ordered Cartesian product into immutable settings. This keeps deterministic replay and permits one-axis mutations without a third-party tuning library. The current search validates and materializes all configurations up front. For large or constrained spaces, supply an explicit shortlist. Parameter order and values are part of checkpoint identity.

@@ -7,6 +7,8 @@ from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
 
+from itera.grid import Settings
+
 
 @dataclass(frozen=True)
 class Checkpoint:
@@ -25,6 +27,8 @@ def _encode(value):
         return value
     if type(value) in (list, tuple):
         return [type(value).__name__, [_encode(v) for v in value]]
+    if isinstance(value, Settings):
+        return ["settings", _encode(value.pairs)]
     if type(value) is dict:
         return ["dict", [[_encode(k), _encode(v)] for k, v in value.items()]]
     raise TypeError("Checkpoint values must use JSON data or tuples")

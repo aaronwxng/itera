@@ -52,3 +52,9 @@ Search restarts on the first strict improvement and reuses scores within the run
 ## Resume an interrupted experiment
 
 Pass `checkpoint=itera.Checkpoint(Path("runs.sqlite3"), "routing", "v1")` to `optimize` after importing `Path` from `pathlib`. Repeat the same call to resume. Use one writer and stable, read-only JSON values or tuples. Change the revision and use a new run ID whenever model, agent, evaluator or neighborhood behavior changes. Completed examples reuse their scores. In-flight calls may run again, so mock irreversible effects. Inspect `runs` for the winner index and stop reason and `rewards` for per-candidate example scores. The coding benchmark scripts keep their original trace format.
+
+## Named parameters
+
+Supply a mapping such as `search_space={"threshold": [0.4, 0.6], "retry": [False, True]}`. The agent receives an immutable mapping and can use `config["threshold"]`. Convert a winner to a plain dictionary with `dict(result.best_config)`. Each axis takes a nonempty list or tuple of distinct finite JSON scalars. Use labels for tools and resolve them inside your trusted adapter.
+
+For hillclimbing, construct `grid = itera.Grid(choices)`, then pass `search_space=grid, neighbors=grid.neighbors`. Each move changes one parameter. The last axis varies fastest in ordered scans. Candidate count multiplies across axes. The optimizer materializes the whole grid even with a smaller evaluation budget, so keep grids small. Existing lists of hashable configurations still work.

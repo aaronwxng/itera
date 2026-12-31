@@ -1,6 +1,7 @@
 """Automated agent architecture optimization and evaluation."""
 
 from .checkpoint import Checkpoint
+from .grid import Grid, Settings
 from .optimize import Example, optimize
 
-__all__ = ["Checkpoint", "Example", "optimize"]
+__all__ = ["Checkpoint", "Example", "Grid", "Settings", "optimize"]
