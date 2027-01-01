@@ -22,7 +22,9 @@ def test_cli(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     script = tmp_path / "agent.py"
     script.write_text(
-        "def agent(x,c): return x+c['k']\ndef evaluator(a,b): return -abs(a-b)\n"
+        "print('loading')\n"
+        "def agent(x,c):\n    print('running')\n    return x+c['k']\n"
+        "def evaluator(a,b):\n    print('grading')\n    return -abs(a-b)\n"
     )
     (tmp_path / "cases.json").write_text('[{"input":2,"expected":4}]')
     (tmp_path / "grid.json").write_text('{"k":[0,1,2]}')
@@ -48,7 +50,9 @@ def test_cli(tmp_path, monkeypatch, capsys):
     ]
     monkeypatch.setattr(sys, "argv", argv)
     main()
-    report = json.loads(capsys.readouterr().out)
+    captured = capsys.readouterr()
+    report = json.loads(captured.out)
+    assert captured.err.splitlines() == ["loading"] + ["running", "grading"] * 3
     assert report["best_config"] == {"k": 2} and report["best_score"] == 0
     assert len(report["evaluations"]) == 3
     main()

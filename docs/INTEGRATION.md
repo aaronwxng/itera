@@ -67,7 +67,7 @@ After `uv sync --locked`, run a trusted local Python file with the installed com
 uv run --locked itera optimize --agent agent.py --benchmark cases.json --space grid.json --budget 4
 ```
 
-The file defines `agent(value, settings)` and optionally `evaluator(prediction, expected)`. Exact equality is the default. For a client class, use `agent = itera.adapt(Client, method="invoke")`. This constructs a fresh client with the configuration as keyword arguments for each case. For expensive models, load the shared model once and wrap it in a function. Install imported packages in the active environment. Keep stdout clear for the JSON report.
+The file defines `agent(value, settings)` and optionally `evaluator(prediction, expected)`. Exact equality is the default. For a client class, use `agent = itera.adapt(Client, method="invoke")`. This constructs a fresh client with the configuration as keyword arguments for each case. For expensive models, load the shared model once and wrap it in a function. Install imported packages in the active environment. The CLI reserves stdout for the JSON report and redirects Python prints from adapter loading, agent calls and evaluation to stderr. Route subprocess output and native writes to stderr yourself.
 
 - `cases.json` contains an array such as `[{"input": 2, "expected": 4}]`.
 - `grid.json` contains an object such as `{"factor": [1, 2]}`. A matching adapter could define `def agent(value, settings): return value * settings["factor"]`.

@@ -2,6 +2,8 @@
 
 import argparse
 import json
+import sys
+from contextlib import redirect_stdout
 from hashlib import sha256
 from operator import eq
 from pathlib import Path
@@ -48,20 +50,21 @@ def main():
         grid = Grid(choices)
     except (OSError, TypeError, ValueError) as exc:
         command.error(str(exc))
-    module = run_path(str(args.agent))
-    agent = module.get("agent")
-    evaluator = module.get("evaluator", eq)
-    if not callable(agent) or not callable(evaluator):
-        command.error("adapter must define callable agent and optional evaluator")
-    result = optimize(
-        agent=agent,
-        benchmark=examples,
-        evaluator=evaluator,
-        search_space=grid,
-        budget=args.budget,
-        neighbors=grid.neighbors if args.strategy == "hillclimb" else None,
-        checkpoint=checkpoint,
-    )
+    with redirect_stdout(sys.stderr):
+        module = run_path(str(args.agent))
+        agent = module.get("agent")
+        evaluator = module.get("evaluator", eq)
+        if not callable(agent) or not callable(evaluator):
+            command.error("adapter must define callable agent and optional evaluator")
+        result = optimize(
+            agent=agent,
+            benchmark=examples,
+            evaluator=evaluator,
+            search_space=grid,
+            budget=args.budget,
+            neighbors=grid.neighbors if args.strategy == "hillclimb" else None,
+            checkpoint=checkpoint,
+        )
     print(
         json.dumps(
             {
