@@ -178,3 +178,7 @@ A trusted Python file supplies a plain agent function and optional evaluator. Th
 ### Non-coding integration checks (6.7)
 
 The [integration runner](../benchmarks/integrations.py) uses the public CLI for a deterministic router and a retrieval agent sharing the local MLX backend. Separate processes reload the model but prevent search state from carrying into evaluation. Each evaluation receives one fixed configuration. Model answers are compared as text. The trusted Python adapters run on the host. See [results and limitations](INTEGRATION.md#synthetic-experiments).
+
+## Final comparison
+
+The [frozen protocol](PROTOCOL.md) uses shared greedy prefixes and scores identical submissions once per task. Report logical per-policy usage separately from physical search costs. Only the benchmark driver sees private grades after all answers for a split are fixed.

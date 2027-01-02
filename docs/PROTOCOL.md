@@ -1,0 +1,8 @@
+# Final comparison protocol
+
+Freeze before validation. Use the original checksum-pinned HumanEval+ archive, split manifest, pinned 4-bit Qwen, greedy decoding, direct instruction, single Python fence extraction and Docker grader. Use one run per task. No random sampling or private feedback. Stop on infrastructure failures. Keep raw traces local.
+
+1. On 32 validation tasks compare the development search winner (direct) and starting policy (manual). Select by most private passes, then fewest total prompt plus generated tokens, then direct. Freeze the result before opening the last 32. No other candidates or tuning.
+2. Report both on the final 32 in manifest order. The selected policy aliases its measured arm. Reuse identical first generations and identical final grades. Manual uses the default public check and at most one revision. Direct takes the first answer without checks. Only the last submission counts.
+3. Include a budget-matched control on the final split. Whenever manual revises, retry from the original prompt plus “Solve independently using a different approach.” without the previous answer or feedback. Use the same remaining allowance and final public check. Both get at most two calls and 512 generated tokens total. This matches opportunities and output ceilings, not realized FLOPs or prompt lengths.
+4. Ablate revision by retaining only the first public check, then remove verification to obtain direct. Compare paired gains/losses, check counts and logical input/output costs. Report development search cost separately. Use 95% Wilson intervals for marginal solve proportions. These describe small-sample uncertainty, not training contamination or hardware variation.
