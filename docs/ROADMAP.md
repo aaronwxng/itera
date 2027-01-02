@@ -2,7 +2,7 @@
 
 Can automated search improve an agent's ability to solve unseen coding problems and use computation efficiently while its model weights stay fixed?
 
-**Milestones 0–6 are complete.** The [manual agent](AGENT.md) and direct generation with identical extraction solved the same 65/100 development tasks. Fifteen revisions added cost without increasing correctness. [Hillclimbing and exhaustive search](SEARCH.md#exhaustive-comparison) both selected direct generation on the development split. Milestone 5 includes a reusable Python interface and bounded execution graphs. The [concurrency benchmark and native-code assessment](SCALING.md) are complete. The original held-out evaluation remains pending.
+**Milestones 0–7 are complete.** The [manual agent](AGENT.md) and direct generation with identical extraction solved the same 65/100 development tasks. Fifteen revisions added cost without increasing correctness. [Hillclimbing and exhaustive search](SEARCH.md#exhaustive-comparison) both selected direct generation on the development split. Milestone 5 includes a reusable Python interface and bounded execution graphs. The [concurrency benchmark and native-code assessment](SCALING.md) are complete. The [final report](FINAL.md) records two ungraded references across validation and final evaluation.
 
 The planning horizon is three to four months alongside a full-time internship. Aim for an end-to-end experiment by roughly week 10. Protect time for final evaluation by deferring advanced work if needed.
 
@@ -77,6 +77,6 @@ Distributed execution, fine-tuning and advanced inference optimization are stret
 - [x] Validate and lock [direct generation](../benchmarks/selection.json).
 - [x] Compare direct generation, a manual harness and the selected optimized harness. Include a compute-matched baseline and report search cost separately.
 - [x] Remove individual components to measure their contributions. Compare search algorithms if implemented.
-- [ ] Publish reproducible instructions, results, variability, limitations and unsuccessful experiments in a technical report.
+- [x] Publish reproducible instructions, results, variability, limitations and unsuccessful experiments in a technical report.
 
 **Minimum success** requires milestones 0–4 and a reproducible final comparison in milestone 7. A measured result showing no improvement is valid.

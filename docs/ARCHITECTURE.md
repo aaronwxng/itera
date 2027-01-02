@@ -182,3 +182,5 @@ The [integration runner](../benchmarks/integrations.py) uses the public CLI for 
 ## Final comparison
 
 The [frozen protocol](PROTOCOL.md) uses shared greedy prefixes and scores identical submissions once per task. Report logical per-policy usage separately from physical search costs. Only the benchmark driver sees private grades after all answers for a split are fixed.
+
+The [final report](FINAL.md) records two reference failures. Both runs stopped and retained all generations. The replays omit one named reference per split from correctness while charging all token costs. Validation pairs shared an answer there. Final pairs could differ, so the report includes bounds. Future work should preflight reference resource needs separately before freezing a new benchmark.

@@ -8,7 +8,7 @@ An agent’s *harness* decides when to call the model, what feedback to keep and
 
 **Coding benchmark** · A configurable Python agent runs locally on Apple silicon, checks generated code in disposable Docker containers and revises failed submissions within a token budget. A separate grader scores the final answer. The first experiment uses Python programming problems because executable tests give each strategy the same scoring rule.
 
-[Results](#manual-agent) · [Architecture](#architecture) · [Quickstart](#quickstart) · [Roadmap](docs/ROADMAP.md)
+[Results](#held-out-results) · [Architecture](#architecture) · [Quickstart](#quickstart) · [Roadmap](docs/ROADMAP.md)
 
 ## Try your own agent
 
@@ -89,9 +89,9 @@ A [sequential profile](docs/PROFILING.md) of 100 saved submissions on an M1 Pro 
 
 With [four bounded workers](docs/SCALING.md), submission throughput rose from 2.47 to 6.52 attempts/s across two passes per setting on the same laptop. Mean per-run p95 latency increased from 0.75 to 1.14 seconds. The direct grader accepts `--workers 4` and defaults to sequential execution.
 
-## What comes next
+## Held-out results
 
-After validation, the final experiment will compare direct generation, a hand-written harness and the selected strategy on held-out tasks. Search costs will be reported separately from the cost of running each strategy.
+The selected policy was direct generation. It used **31.7% fewer tokens** than the manual agent across 32 held-out tasks (11,450 vs. 16,773). Direct, manual and fresh retry solved the same 19 of 31 gradable tasks. One official reference exceeded the sandbox output limit. The [final report](docs/FINAL.md) covers the missing grade, search costs, component tests and reproduction.
 
 ## Quickstart
 
