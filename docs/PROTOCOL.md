@@ -10,3 +10,7 @@ Freeze before validation. Use the original checksum-pinned HumanEval+ archive, s
 ## Validation exception recorded before final evaluation
 
 The first grading run stopped on the official HumanEval/130 reference with resource_or_kill. Its extra cases request over ten million list elements in one batch. Retain the original 32 generations and costs, regrade the other 31, and record this one missing outcome explicitly. Both policies submitted the identical first response with no retry, so either possible grade changes both solved counts equally. Abort if their submissions diverge. No other exceptions permitted.
+
+## Final grading deviation
+
+After selection and generation, grading stopped on the HumanEval/100 reference with output_limit. One input alone requests one million list elements. The [recovery driver](../benchmarks/recover_final.py) regrades the unchanged local trace with only this reference explicitly missing. This exception was unplanned. It supersedes the earlier no-exceptions rule. Report 31 graded pairs, bounds for 32 and costs for all 32. Never treat a missing reference as a candidate failure.

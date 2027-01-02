@@ -54,3 +54,25 @@ def test_manual_submits_last_even_if_worse():
         {"solved": 1, "inputs": 10, "outputs": 100, "checks": 0},
         [True],
     )
+
+
+def test_final_replay(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT))
+    replay = runpy.run_path(str(ROOT / "final_report.py"))
+    results = replay["report"]()
+    assert results == json.loads((ROOT / "final-summary.json").read_text())
+    assert results["tasks"] == 32
+    assert replay["wilson"](0, 32) == [0.0, 0.1072]
+    for policy in results["held_out"].values():
+        assert policy["solved"] - results["held_out"]["manual"]["solved"] == len(
+            policy["gains_vs_manual"]
+        ) - len(policy["losses_vs_manual"])
+
+
+def test_ungraded_validation_pair_must_share_first_answer():
+    data = json.loads((ROOT / "validation.json").read_text())
+    pair = next(r for r in data["runs"] if r["task_id"] == "HumanEval/130")
+    pair["answers"]["first"]["check"]["status"] = "runtime_error"
+    pair["answers"]["first"]["generation"]["output_tokens"] = 200
+    with pytest.raises(ValueError, match="identical"):
+        selection["validate"](data, "validation")

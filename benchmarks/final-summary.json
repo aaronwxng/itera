@@ -1,0 +1,75 @@
+{
+  "selected": "direct",
+  "tasks": 32,
+  "graded": 31,
+  "held_out": {
+    "manual": {
+      "solved": 19,
+      "inputs": 9177,
+      "outputs": 7596,
+      "checks": 41,
+      "tokens": 16773,
+      "wilson95": [
+        0.4382,
+        0.7627
+      ],
+      "possible_solves": [
+        19,
+        20
+      ],
+      "gains_vs_manual": [],
+      "losses_vs_manual": []
+    },
+    "direct": {
+      "solved": 19,
+      "inputs": 5782,
+      "outputs": 5668,
+      "checks": 0,
+      "tokens": 11450,
+      "wilson95": [
+        0.4382,
+        0.7627
+      ],
+      "possible_solves": [
+        19,
+        20
+      ],
+      "gains_vs_manual": [],
+      "losses_vs_manual": []
+    },
+    "fresh": {
+      "solved": 19,
+      "inputs": 7282,
+      "outputs": 7277,
+      "checks": 41,
+      "tokens": 14559,
+      "wilson95": [
+        0.4382,
+        0.7627
+      ],
+      "possible_solves": [
+        19,
+        20
+      ],
+      "gains_vs_manual": [],
+      "losses_vs_manual": []
+    }
+  },
+  "development_search": {
+    "hillclimb": {
+      "policies": 4,
+      "tokens": 145054,
+      "checks": 215
+    },
+    "exhaustive": {
+      "policies": 12,
+      "tokens": 515559,
+      "checks": 1176
+    },
+    "prefix": {
+      "policies": 4,
+      "tokens": 154098,
+      "checks": 330
+    }
+  }
+}
