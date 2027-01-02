@@ -76,3 +76,13 @@ def test_ungraded_validation_pair_must_share_first_answer():
     pair["answers"]["first"]["generation"]["output_tokens"] = 200
     with pytest.raises(ValueError, match="identical"):
         selection["validate"](data, "validation")
+
+
+def test_ablation(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT))
+    ablate = runpy.run_path(str(ROOT / "ablate.py"))["ablate"]
+    result = ablate(json.loads((ROOT / "held-out.json").read_text()))
+    assert result == json.loads((ROOT / "ablation.json").read_text())
+    arms = result["arms"]
+    assert arms["check_only"] == {**arms["direct"], "checks": 32}
+    assert arms["manual"]["checks"] == 32 + sum(result["retry_triggers"].values())
