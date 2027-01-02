@@ -74,8 +74,7 @@ Distributed execution, fine-tuning and advanced inference optimization are stret
 ## 7 — Final experiments and report
 
 - [x] [Freeze candidate selection](PROTOCOL.md), comparison budgets, metrics and evaluation procedure before using held-out tasks.
-- [ ] Validate and lock the winner.
-<!-- Freeze candidate selection, comparison budgets, metrics and evaluation procedure before using held-out tasks.
+- [x] Validate and lock [direct generation](../benchmarks/selection.json).
 - [ ] Compare direct generation, a manual harness and the selected optimized harness. Include a compute-matched baseline and report search cost separately.
 - [ ] Remove individual components to measure their contributions. Compare search algorithms if implemented.
 - [ ] Publish reproducible instructions, results, variability, limitations and unsuccessful experiments in a technical report.

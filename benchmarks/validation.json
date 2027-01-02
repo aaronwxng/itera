@@ -1,0 +1,815 @@
+{
+  "settings": {
+    "split": "validation",
+    "selection": null,
+    "model": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+    "revision": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+    "dataset": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101",
+    "image": "python@sha256:1a3c6dbfd2173971abba880c3cc2ec4643690901f6ad6742d0827bae6cefc925",
+    "config": {
+      "instruction": "Implement the following Python function. Return only complete Python source including required imports and the function signature. Do not use Markdown or include tests.\n\n",
+      "revision": "Fix the failed check. Return the complete corrected Python source.",
+      "attempts": 2,
+      "output_budget": 512,
+      "per_call": 512,
+      "history_chars": 3000,
+      "verify": true
+    },
+    "retry": "\nSolve independently using a different approach.",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "commit": "0d8b3f68e0ec2cbca1a8e61b722cfd10c4ff4cd9",
+    "script": "0b87cccb90e9832aab7bf89640c4a554e2309760f98c6de7e3bc5be49fc1a105",
+    "lock": "a56c1743a67ce6040a8c01078bc960e861cc7ebea77e8b690f1a9af8172e036f"
+  },
+  "runs": [
+    {
+      "task_id": "HumanEval/20",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 206,
+            "output_tokens": 42,
+            "finish_reason": "stop",
+            "latency_s": 0.8001867921557277,
+            "peak_memory_gb": 1.247719516,
+            "sha256": "42e416e5518261346c8bbd11e0cb9bbda458b7126afb859c9c4f814410a79160"
+          },
+          "limit": 512,
+          "check": {
+            "status": "no_examples",
+            "examples": 0
+          },
+          "check_s": 0.41705637495033443,
+          "status": "wrong_base"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/56",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 132,
+            "output_tokens": 64,
+            "finish_reason": "stop",
+            "latency_s": 0.6103141671046615,
+            "peak_memory_gb": 1.120514,
+            "sha256": "b615032c9e343ee75c4d17f97d83a3d36f629d92a0aa4dc7264109d8385cc759"
+          },
+          "limit": 512,
+          "check": {
+            "status": "passed",
+            "examples": 4
+          },
+          "check_s": 0.2923186670523137,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/138",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 117,
+            "output_tokens": 92,
+            "finish_reason": "stop",
+            "latency_s": 0.7832025000825524,
+            "peak_memory_gb": 1.157508862,
+            "sha256": "f5bd3e47051d80d42ce6404d22436ca20bd632cb61ab950e5a7ae0d518e20f77"
+          },
+          "limit": 512,
+          "check": {
+            "status": "passed",
+            "examples": 3
+          },
+          "check_s": 0.33736791694536805,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/27",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 88,
+            "output_tokens": 60,
+            "finish_reason": "stop",
+            "latency_s": 0.5317838748451322,
+            "peak_memory_gb": 1.050603216,
+            "sha256": "8210af462f5db4e7735499a890bfd2a15f27dd418748cb355a0fb21d7437fbe2"
+          },
+          "limit": 512,
+          "check": {
+            "status": "passed",
+            "examples": 1
+          },
+          "check_s": 0.26512629189528525,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/42",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 153,
+            "output_tokens": 35,
+            "finish_reason": "stop",
+            "latency_s": 0.4037422500550747,
+            "peak_memory_gb": 1.195732968,
+            "sha256": "3db05f4ccdb22e7e6fa9f2de0371fce95a3fd87a1793b1a75e3c6e0575928106"
+          },
+          "limit": 512,
+          "check": {
+            "status": "passed",
+            "examples": 2
+          },
+          "check_s": 0.3020895831286907,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/139",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 137,
+            "output_tokens": 136,
+            "finish_reason": "stop",
+            "latency_s": 1.1260959168430418,
+            "peak_memory_gb": 1.225093136,
+            "sha256": "02654997008e08cde21feabb7e103bddab33e6810adb7d207f10f7ebdb114d2f"
+          },
+          "limit": 512,
+          "check": {
+            "status": "wrong_example",
+            "examples": 1
+          },
+          "check_s": 0.2784940421115607,
+          "status": "wrong_base"
+        },
+        "revision": {
+          "generation": {
+            "prompt_tokens": 301,
+            "output_tokens": 211,
+            "finish_reason": "stop",
+            "latency_s": 1.8330689589492977,
+            "peak_memory_gb": 1.316975028,
+            "sha256": "69b4c383196842956f89b6a6b6414e0d2b77887db41ac86eee40819bb9df456f"
+          },
+          "limit": 376,
+          "check": {
+            "status": "runtime_error",
+            "examples": 1
+          },
+          "check_s": 0.2633040000218898,
+          "status": "runtime_error"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/43",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 197,
+            "output_tokens": 85,
+            "finish_reason": "stop",
+            "latency_s": 0.8201619589235634,
+            "peak_memory_gb": 1.232351704,
+            "sha256": "8e9999fe19891abe3ce3aef086f145ddfcadf4a42778404ab9f3b9b2c771fa3e"
+          },
+          "limit": 512,
+          "check": {
+            "status": "passed",
+            "examples": 5
+          },
+          "check_s": 0.3197079999372363,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/160",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 247,
+            "output_tokens": 297,
+            "finish_reason": "stop",
+            "latency_s": 2.3835719579365104,
+            "peak_memory_gb": 1.312043516,
+            "sha256": "24ce2c3839762d881d9e7162bafe5bb1f8c8d4fd8149645b043bf0f0b8238511"
+          },
+          "limit": 512,
+          "check": {
+            "status": "no_examples",
+            "examples": 0
+          },
+          "check_s": 0.2891951249912381,
+          "status": "wrong_base"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/146",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 169,
+            "output_tokens": 223,
+            "finish_reason": "stop",
+            "latency_s": 1.7852930000517517,
+            "peak_memory_gb": 1.182363708,
+            "sha256": "46467b290fda35c84c3f8b0655e0daa1a2e62aab554b2f38df56456d5673c2df"
+          },
+          "limit": 512,
+          "check": {
+            "status": "wrong_example",
+            "examples": 2
+          },
+          "check_s": 0.3048411658965051,
+          "status": "wrong_base"
+        },
+        "revision": {
+          "generation": {
+            "prompt_tokens": 437,
+            "output_tokens": 289,
+            "finish_reason": "length",
+            "latency_s": 2.521734292153269,
+            "peak_memory_gb": 1.581611336,
+            "sha256": "38904a344e04770cc6452b900c56687fe640002efc420d824e1b35924137c1e8"
+          },
+          "limit": 289,
+          "check": {
+            "status": "invalid_source",
+            "examples": 2
+          },
+          "check_s": 0.29194649984128773,
+          "status": "invalid_source"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/38",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 198,
+            "output_tokens": 260,
+            "finish_reason": "stop",
+            "latency_s": 2.0786258748266846,
+            "peak_memory_gb": 1.233924156,
+            "sha256": "289e528796cda2e0787e8637449c068a2c0353e4dbad8ab39edee318b4401dec"
+          },
+          "limit": 512,
+          "check": {
+            "status": "no_examples",
+            "examples": 0
+          },
+          "check_s": 0.2647517081350088,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/58",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 163,
+            "output_tokens": 134,
+            "finish_reason": "stop",
+            "latency_s": 1.1477467499207705,
+            "peak_memory_gb": 1.17258246,
+            "sha256": "96080bfe98277d2754737933038d73993fb65bfd2acee35fc9ed7c59a67869c6"
+          },
+          "limit": 512,
+          "check": {
+            "status": "passed",
+            "examples": 2
+          },
+          "check_s": 0.3020272080320865,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/61",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 129,
+            "output_tokens": 142,
+            "finish_reason": "stop",
+            "latency_s": 1.1401164999697357,
+            "peak_memory_gb": 1.202647056,
+            "sha256": "a2386ccb019a3e1f94a111e4407e979c3b62fa492fb92ee8d4e8927302dc01b9"
+          },
+          "limit": 512,
+          "check": {
+            "status": "passed",
+            "examples": 4
+          },
+          "check_s": 0.28194500016979873,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/96",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 195,
+            "output_tokens": 236,
+            "finish_reason": "stop",
+            "latency_s": 1.9086674170102924,
+            "peak_memory_gb": 1.234415664,
+            "sha256": "5332c9c1f99e1cd7d65038b114b41aceba0a3a3819788b829fbdda170a734822"
+          },
+          "limit": 512,
+          "check": {
+            "status": "passed",
+            "examples": 6
+          },
+          "check_s": 0.28815804212354124,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/79",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 187,
+            "output_tokens": 110,
+            "finish_reason": "stop",
+            "latency_s": 0.9711312500294298,
+            "peak_memory_gb": 1.21323114,
+            "sha256": "902cf4c09cbffaadb7db73a7e843843559cb7a8300ee5e46a881d95479d75153"
+          },
+          "limit": 512,
+          "check": {
+            "status": "no_examples",
+            "examples": 0
+          },
+          "check_s": 0.3037029579281807,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/37",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 163,
+            "output_tokens": 182,
+            "finish_reason": "stop",
+            "latency_s": 1.4865761671680957,
+            "peak_memory_gb": 1.17258246,
+            "sha256": "ef36a8d7746023870b039216822113652cb945ad6c8c40d6436e13bce33b0441"
+          },
+          "limit": 512,
+          "check": {
+            "status": "wrong_example",
+            "examples": 2
+          },
+          "check_s": 0.2720292911399156,
+          "status": "wrong_base"
+        },
+        "revision": {
+          "generation": {
+            "prompt_tokens": 382,
+            "output_tokens": 182,
+            "finish_reason": "stop",
+            "latency_s": 1.6601725418586284,
+            "peak_memory_gb": 1.477669672,
+            "sha256": "ef36a8d7746023870b039216822113652cb945ad6c8c40d6436e13bce33b0441"
+          },
+          "limit": 330,
+          "check": {
+            "status": "wrong_example",
+            "examples": 2
+          },
+          "check_s": 0.3188128329347819,
+          "status": "wrong_base"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/28",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 97,
+            "output_tokens": 62,
+            "finish_reason": "stop",
+            "latency_s": 0.5393522079102695,
+            "peak_memory_gb": 1.14636776,
+            "sha256": "c8b2a6bfc5efef1c1e3dd2721615678485520fad4213c343b4c587a90637d66c"
+          },
+          "limit": 512,
+          "check": {
+            "status": "passed",
+            "examples": 2
+          },
+          "check_s": 0.2956465829629451,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/143",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 189,
+            "output_tokens": 278,
+            "finish_reason": "stop",
+            "latency_s": 2.2108355001546443,
+            "peak_memory_gb": 1.218277412,
+            "sha256": "92314e7c116369f27336f5073300303d7517334b6bbc9742091cd0d273f51a11"
+          },
+          "limit": 512,
+          "check": {
+            "status": "no_examples",
+            "examples": 0
+          },
+          "check_s": 0.2931104579474777,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/33",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 190,
+            "output_tokens": 243,
+            "finish_reason": "stop",
+            "latency_s": 2.064521208172664,
+            "peak_memory_gb": 1.21986666,
+            "sha256": "d4a76c730799834c714ac3079725c3a6bd43736124e791c7b915fa52a1fa9a2d"
+          },
+          "limit": 512,
+          "check": {
+            "status": "passed",
+            "examples": 2
+          },
+          "check_s": 0.3510607078205794,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/124",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 329,
+            "output_tokens": 512,
+            "finish_reason": "length",
+            "latency_s": 4.531823792029172,
+            "peak_memory_gb": 1.238856168,
+            "sha256": "e14b549f40cb19332cbe2af60480ce0ed29dc237fb9a647e1d1f5b1ad8f495ae"
+          },
+          "limit": 512,
+          "check": {
+            "status": "invalid_source",
+            "examples": 5
+          },
+          "check_s": 0.3462825419846922,
+          "status": "invalid_source"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/17",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 212,
+            "output_tokens": 135,
+            "finish_reason": "stop",
+            "latency_s": 1.2388719581067562,
+            "peak_memory_gb": 1.197535768,
+            "sha256": "10079a9ffaefb57d85216eaa3707059d66690e123fce90791e7492fc1f819152"
+          },
+          "limit": 512,
+          "check": {
+            "status": "passed",
+            "examples": 1
+          },
+          "check_s": 0.4167533749714494,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/94",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 367,
+            "output_tokens": 142,
+            "finish_reason": "stop",
+            "latency_s": 1.4071511670481414,
+            "peak_memory_gb": 1.330672292,
+            "sha256": "74ceb0a199230d231eb1e0816ca3cb8503114660c9da4e3111c59c1c630acbd9"
+          },
+          "limit": 512,
+          "check": {
+            "status": "no_examples",
+            "examples": 0
+          },
+          "check_s": 0.299331541871652,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/84",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 187,
+            "output_tokens": 163,
+            "finish_reason": "stop",
+            "latency_s": 1.3748538331128657,
+            "peak_memory_gb": 1.213247524,
+            "sha256": "cafccb05e2789912bf0cddf6fd38b40170753c4883a7217df63de915f0ff8f9c"
+          },
+          "limit": 512,
+          "check": {
+            "status": "no_examples",
+            "examples": 0
+          },
+          "check_s": 0.30305599980056286,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/150",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 130,
+            "output_tokens": 136,
+            "finish_reason": "stop",
+            "latency_s": 1.140982042066753,
+            "peak_memory_gb": 1.191800832,
+            "sha256": "a7220504ad1b7fcdb0ad3c6bc9d8b03ee15a9b350df02bd712ed8c115f882789"
+          },
+          "limit": 512,
+          "check": {
+            "status": "no_examples",
+            "examples": 0
+          },
+          "check_s": 0.27562908292748034,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/130",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 275,
+            "output_tokens": 372,
+            "finish_reason": "stop",
+            "latency_s": 3.047095957910642,
+            "peak_memory_gb": 1.340633468,
+            "sha256": "df45694a2bac2ea0cb56611455e04fbb5186f8f133021210754b5a7b3bf7bb19"
+          },
+          "limit": 512,
+          "check": {
+            "status": "no_examples",
+            "examples": 0
+          },
+          "check_s": 0.31277429102919996,
+          "status": "ungraded_reference_limit"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/110",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 237,
+            "output_tokens": 336,
+            "finish_reason": "stop",
+            "latency_s": 2.7504767500795424,
+            "peak_memory_gb": 1.294594428,
+            "sha256": "fcbe620281e3a93d423b567ca325dc87ed10e90762b0e2d67bb37eeef7ed6e6d"
+          },
+          "limit": 512,
+          "check": {
+            "status": "wrong_example",
+            "examples": 2
+          },
+          "check_s": 0.32831495883874595,
+          "status": "wrong_base"
+        },
+        "revision": {
+          "generation": {
+            "prompt_tokens": 618,
+            "output_tokens": 176,
+            "finish_reason": "length",
+            "latency_s": 1.8999260410200804,
+            "peak_memory_gb": 1.79219484,
+            "sha256": "b32f0f133c662ac86f58cc5b331f41af31d76b9329e9e318f7fc98f1598d6682"
+          },
+          "limit": 176,
+          "check": {
+            "status": "invalid_source",
+            "examples": 2
+          },
+          "check_s": 0.32519333297386765,
+          "status": "invalid_source"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/140",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 146,
+            "output_tokens": 201,
+            "finish_reason": "stop",
+            "latency_s": 1.6342788329347968,
+            "peak_memory_gb": 1.248292904,
+            "sha256": "46d7b7b680b37a664f63afb01625b84f0e1a7c22efc1fc2c25e1bdf9f0a54b61"
+          },
+          "limit": 512,
+          "check": {
+            "status": "passed",
+            "examples": 4
+          },
+          "check_s": 0.3038678748998791,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/131",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 114,
+            "output_tokens": 139,
+            "finish_reason": "stop",
+            "latency_s": 1.1363221670035273,
+            "peak_memory_gb": 1.167765264,
+            "sha256": "67065842efb141b8af1561826c107a051c9d584283f601ac745a57b7d6fe8849"
+          },
+          "limit": 512,
+          "check": {
+            "status": "passed",
+            "examples": 3
+          },
+          "check_s": 0.29059295798651874,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/5",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 132,
+            "output_tokens": 139,
+            "finish_reason": "stop",
+            "latency_s": 1.1684181250166148,
+            "peak_memory_gb": 1.21405032,
+            "sha256": "3d77bed714f7a8afdd3397ccf5a429bb87470881f2c20a6fa3fca44664eb5ce9"
+          },
+          "limit": 512,
+          "check": {
+            "status": "wrong_example",
+            "examples": 2
+          },
+          "check_s": 0.33043679199181497,
+          "status": "wrong_base"
+        },
+        "revision": {
+          "generation": {
+            "prompt_tokens": 296,
+            "output_tokens": 135,
+            "finish_reason": "stop",
+            "latency_s": 1.292003917042166,
+            "peak_memory_gb": 1.377890792,
+            "sha256": "8daa2dda195befe0c1d14c9fa122042cee050018e1d6ff922b8123d46952c088"
+          },
+          "limit": 373,
+          "check": {
+            "status": "wrong_example",
+            "examples": 2
+          },
+          "check_s": 0.2871408748906106,
+          "status": "wrong_base"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/71",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 163,
+            "output_tokens": 131,
+            "finish_reason": "stop",
+            "latency_s": 1.1510986250359565,
+            "peak_memory_gb": 1.17258246,
+            "sha256": "54e96208886314358eb85aeef9abaadd079ab9983d490124342492c0e08b863b"
+          },
+          "limit": 512,
+          "check": {
+            "status": "passed",
+            "examples": 2
+          },
+          "check_s": 0.30685608298517764,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/73",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 197,
+            "output_tokens": 214,
+            "finish_reason": "stop",
+            "latency_s": 1.783526208018884,
+            "peak_memory_gb": 1.23518572,
+            "sha256": "73e55ef01fbfc50bafb15930af729b5bc5fb72b9fadbb290c81b1b1a2c52c965"
+          },
+          "limit": 512,
+          "check": {
+            "status": "passed",
+            "examples": 3
+          },
+          "check_s": 0.291039708070457,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/36",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 124,
+            "output_tokens": 63,
+            "finish_reason": "stop",
+            "latency_s": 0.588739083847031,
+            "peak_memory_gb": 1.193979664,
+            "sha256": "995156ab8a6dfa268069831c4231c964ad184387569ea285800f589d983f604f"
+          },
+          "limit": 512,
+          "check": {
+            "status": "passed",
+            "examples": 3
+          },
+          "check_s": 0.2467921250499785,
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "task_id": "HumanEval/60",
+      "answers": {
+        "first": {
+          "generation": {
+            "prompt_tokens": 144,
+            "output_tokens": 115,
+            "finish_reason": "stop",
+            "latency_s": 1.0259079590905458,
+            "peak_memory_gb": 1.242755112,
+            "sha256": "082fd07b7d5a15f30f38375939cc2b5e52127cce17bf47b84faa51389bce6203"
+          },
+          "limit": 512,
+          "check": {
+            "status": "passed",
+            "examples": 5
+          },
+          "check_s": 0.2597883341368288,
+          "status": "passed"
+        }
+      }
+    }
+  ]
+}

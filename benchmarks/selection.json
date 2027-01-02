@@ -1,0 +1,19 @@
+{
+  "graded": 31,
+  "winner": "direct",
+  "scores": {
+    "direct": {
+      "solved": 23,
+      "inputs": 5714,
+      "outputs": 5479,
+      "checks": 0
+    },
+    "manual": {
+      "solved": 23,
+      "inputs": 7748,
+      "outputs": 6472,
+      "checks": 37
+    }
+  },
+  "validation_sha256": "f70f7bc22245b73a10b34cf9ccd8dd2a49093a0359eba57289a625b456af5022"
+}
